@@ -1,6 +1,6 @@
 # Technical verification and scope
 
-The [transfer comparison](../README.md) includes training-derived numerical weights, source and aggregate evidence. Codex agents contributed to algorithm design, implementation, tests and interpretation. This verification record grants no authorization for public reuse or submission. See [component licenses and attribution](../../study/ATTRIBUTION.md). It does not include the study data generator, per-case forecasts, evaluation labels or microscope control software. The runnable set covers 12 of the 55 estimates in the team's separate simulation study. The public [challenge](https://github.com/DL4EM/michack3-trustworthy-holography) has its own scoring workflow.
+The [transfer comparison](../README.md) includes training-derived numerical weights, source and aggregate evidence. Codex agents contributed to algorithm design, implementation, tests and interpretation. See [component licenses and attribution](../../study/ATTRIBUTION.md). It does not include the study data generator, per-case forecasts, evaluation labels or microscope control software. The runnable set covers 12 of the 55 estimates in the team's separate simulation study. The public [challenge](https://github.com/DL4EM/michack3-trustworthy-holography) has its own scoring workflow.
 
 ## Which numbers were verified?
 

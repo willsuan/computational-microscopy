@@ -6,15 +6,17 @@
 
 ## Quick check
 
-Run these commands in `motion-check/`. Use a Python environment with the [two pinned packages](requirements.txt). The checks used CPython 3.12.12, NumPy 2.3.5 and SciPy 1.17.0 on an Apple silicon Mac. No Torch, service, GPU or training file is needed. If starting offline, point `WHEELHOUSE` at compatible local wheels and use a fresh environment.
+Run these commands in `motion-check/`. Use a Python environment with the [two pinned packages](requirements.txt). The checks used CPython 3.12.12, NumPy 2.3.5 and SciPy 1.17.0 on an Apple silicon Mac. No Torch, service, GPU or training file is needed.
 
 ~~~sh
 ENV_ROOT="$(mktemp -d)"
 python3.12 -m venv "${ENV_ROOT:?}/env"
 . "${ENV_ROOT:?}/env/bin/activate"
-python -m pip install --no-index --find-links "${WHEELHOUSE:?}" -r requirements.txt
+python -m pip install -r requirements.txt
 python -m pip check
 ~~~
+
+For an offline install, point `WHEELHOUSE` at compatible local wheels and replace the install command with `python -m pip install --no-index --find-links "$WHEELHOUSE" -r requirements.txt`.
 
 Verify the package and run the examples with Python assertions enabled.
 

@@ -1,8 +1,14 @@
 # Author’s acknowledgment
 
-William Suan led planning and developed the theory starting Tuesday, December 15. Claude Opus 5.5 and Fable 5.2 wrote all project code, performed calculations and ran experiments as directed. Claude also contributed substantially to video production, repository preparation, and writing.
+William Suan directed the project, set the research questions and priorities, and developed the theoretical results. Claude Code and OpenAI Codex agents wrote nearly all project-specific code, assisted with mathematical calculations and ran computational experiments. Codex also contributed to method design, selection of controls, interpretation, verification, documentation and figures. Claude also contributed to video production, repository preparation and writing.
 
 [Data sources, software and licenses](study/ATTRIBUTION.md)
+
+## Work before and during the event
+
+**Before the December 15 launch at 10 a.m. Eastern** the project already had reconstruction and drift processing, reference correction weights, early decision rules, ambiguity and reversal studies, and early presentation material.
+
+**During the event** the project added bounded-ramp tests, sequential forecasts and matched costs, time-varying phase recovery, selective display tests, measured reference diagnostics, software checks and notebook demonstrations. Earlier material remained in use.
 
 ## Equipment and future validation
 

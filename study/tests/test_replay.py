@@ -182,8 +182,14 @@ class InputTests(unittest.TestCase):
                     inputs.counts(p)
             link = p.with_name("link.npy")
             link.symlink_to(p)
-            with self.assertRaises(ValueError):
-                inputs.counts(link)
+            indirect = "Use a direct path without '..' or a symbolic link"
+            missing = "File not found or not a regular file"
+            for path, reason in ((link, indirect), (p.parent/".."/p.parent.name/p.name, indirect),
+                                 (p.with_name("missing.npy"), missing), (p.parent, missing)):
+                with self.subTest(path=path):
+                    with self.assertRaises(ValueError) as error:
+                        inputs.counts(path)
+                    self.assertEqual(str(error.exception), f"{reason}: {path}")
 
     def test_batch_seals_predictions_before_truth(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -13,7 +13,7 @@ The [acquisition check](../check_acquisition.py) reconciles the per-look and per
 
 The revised [notebook](Replay.ipynb) clarifies what changed at identical stops. The section 4 comparison cell was executed separately against its frozen CSVs with the standard-library table formatter and captured output. Its HTML table was unchanged. The other twelve code cells and their cached outputs were preserved. The complete earlier kernel run below describes the original notebook with SHA-256 `43c9f1f5a1b77243ee056757d34812f12717433d824b08b035ea6ff89d785b34`. The individual history records and original bootstrap draws are outside this package.
 
-## Earlier independent software verification
+## Earlier software verification in a fresh environment
 
 A fresh project copy on Apple silicon macOS 26.7.3 used CPython 3.12.12 with NumPy 2.3.5, SciPy 1.17.0 and Pillow 13.0.0. The installer used only local wheel contents. The verifier checked every installed version, rejected inherited site packages and Python paths, and limited numerical libraries to one thread.
 
@@ -37,4 +37,4 @@ python -IB run.py reference check-input/object.npy check-input/reference.npy --c
 - The supplied `python -IB run.py notebook --output ../rechecked.ipynb` also completed. It refused an occupied filename and a separate three-package environment without a kernel, with exit code 2 and no overwritten output.
 - `python -IB science/rebuild.py --output rebuilt-figures` produced six PNG and SVG pairs and eight plotting tables. All 20 files matched byte for byte. The standard-library arithmetic and reference checks and the dedicated `--check` rebuild passed.
 
-These are software checks. They cannot establish accuracy or uncertainty calibration on real records. The software checks used no experimental stack, original assessment records or instrument session. The independent run did not repeat the scientific comparisons, and it did not test the separate recorded-data archive loader or another operating system.
+These are software checks. They cannot establish accuracy or uncertainty calibration on real records. The software checks used no experimental stack, original assessment records or instrument session. This run did not repeat the scientific comparisons, and it did not test the separate recorded-data archive loader or another operating system.

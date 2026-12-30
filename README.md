@@ -57,7 +57,7 @@ Each of eight simulated conditions contributed 2,400 attempts. All four policies
 | Quadratic logistic | 460,992 | 8,016 | 11,184 | 2 |
 | Wait for the threshold | 566,296 | 8,028 | 11,172 | 2 |
 
-**What saved frames?** Compact saved 13.46% versus quadratic (95% interval 13.08–13.85%). Against simple power projection it saved **2.14%** (1.51–2.75%) and issued 204 more readings. Projection won on the variable-count starter subset, issuing the same 1,145 readings in 38,992 frames versus 47,264.
+**What saved frames?** Compact saved 13.46% versus quadratic (95% interval 13.08–13.85%). Against simple power projection it saved **2.14%** (1.51–2.75%) and issued 204 more readings. The overall saving depends on the startup condition. Across the other seven, Compact used 5.17% more frames than projection and issued 206 more readings. Projection won on the variable-count starter subset, issuing the same 1,145 readings in 38,992 frames versus 47,264.
 
 **What reduced errors?** At [the same 8,002 reporting stops](study/science/data/matched/comparisons.csv), averaging phase maps gave **523** errors over 30 mrad. Combining aligned, weighted waves before extracting phase gave **two**. Alignment, weighting and the order of operations changed together.
 
@@ -95,8 +95,10 @@ The figure adapts [Alexander Clausen and Malika Khelfallah’s magnetite recordi
 
 **Author’s acknowledgment**
 
-William Suan led planning and developed the theory starting Tuesday, December 15. Claude Opus 5.5 and Fable 5.2 wrote all project code, performed calculations and ran experiments as directed. Claude also contributed substantially to video production, repository preparation, and writing.
+William Suan directed the project, set the research questions and priorities, and developed the theoretical results. Claude Code and OpenAI Codex agents wrote nearly all project-specific code, assisted with mathematical calculations and ran computational experiments. Codex also contributed to method design, selection of controls, interpretation, verification, documentation and figures. Claude also contributed to video production, repository preparation and writing.
 
 We had no access to experimental equipment. The measured example reuses published recordings.
 
-[Contributions](CONTRIBUTIONS.md) · [Sources and transformations](study/ATTRIBUTION.md) · [Bashir Kazimi and contributors’ starter license](study/STARTER-LICENSE.txt) · [Verification](study/VERIFICATION.md) · [Evidence provenance](study/science/SOURCES.md) · [Paper source](paper/main.tex)
+The owner has not yet granted a license for the project's own code, and third-party components retain their own terms.
+
+[Contributions](CONTRIBUTIONS.md) · [Sources and transformations](study/ATTRIBUTION.md) · [Bashir Kazimi and contributors’ starter license for `starter.py` and `synthetic.py` in `study/holography/`](study/STARTER-LICENSE.txt) · [Verification](study/VERIFICATION.md) · [Evidence provenance](study/science/SOURCES.md) · [Paper source](paper/main.tex)

@@ -16,8 +16,10 @@ SHAPE = (16, *PAIR)
 def regular(path):
     """Reject traversal, symbolic filenames and nonregular input objects."""
     p = Path(path)
-    if ".." in p.parts or p.is_symlink() or not p.is_file():
-        raise ValueError("Use a regular input file without parent traversal or a linked filename.")
+    if ".." in p.parts or p.is_symlink():
+        raise ValueError(f"Use a direct path without '..' or a symbolic link: {p}")
+    if not p.is_file():
+        raise ValueError(f"File not found or not a regular file: {p}")
     return p
 
 

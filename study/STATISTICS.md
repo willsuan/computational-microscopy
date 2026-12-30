@@ -4,7 +4,7 @@
 
 ## Regional reporting under variable conditions
 
-The [eight-condition table](science/eight-conditions.csv) combines 2,400 independent simulated histories from each condition. Pairing is by history across methods. The shared estimator combines aligned, weighted waves before extracting phase. Compact spent 398,944 frames, quadratic logistic forecasting spent 460,992, and power projection spent 407,680. Savings were 13.46% against quadratic and 2.14% against projection. Comparing the full workflow to the adjusted starter gave 14.61%. [Paired intervals](science/data/matched/bootstrap.csv) keep the policy and cutoffs fixed.
+The [eight-condition table](science/eight-conditions.csv) combines 2,400 independent simulated histories from each condition. Pairing is by history across methods. The shared estimator combines aligned, weighted waves before extracting phase. Compact spent 398,944 frames, quadratic logistic forecasting spent 460,992, and power projection spent 407,680. Savings were 13.46% against quadratic and 2.14% against projection. The projection saving depends on the startup condition. Across the other seven, Compact used 5.17% more frames than projection. Comparing the full workflow to the adjusted starter gave 14.61%. [Paired intervals](science/data/matched/bootstrap.csv) keep the policy and cutoffs fixed.
 
 | Method | Reports / 19,200 | Wrong / reports | Covered / reports | Mean full width, mrad | All-attempt phase RMSE, mrad | All-attempt gradient RMSE, mrad/pixel |
 |---|---:|---:|---:|---:|---:|---:|
