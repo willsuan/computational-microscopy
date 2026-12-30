@@ -41,7 +41,7 @@ At [20% sampling](paper/comparison.csv), each 1,024 × 1,024 field supplied 209,
 | Fourier fill | 5,106 | 506 | 1,160 | 0.8597 | **0.526 px** | 107.28 ms |
 
 - **For a shortlist**, direct detection made 17 more matches and 25 fewer false calls than local filling. The [F1 difference](study/science/data/cnn/effects.csv) from unrounded scores was +0.34 percentage points. The 95% interval from resampling whole fields (−0.04 to +0.73) includes zero and fits our ±1-point tolerance.
-- **For coordinates**, Fourier filling gave the smallest mean error on its own matches at 2.05 times the direct processing time. [Warm medians](study/science/data/cnn/timing.csv) on one CPU thread include normalization, filling, inference and selection. They exclude mask creation, acquisition, transfer and review.
+- **For coordinates**, Fourier filling gave the smallest mean error on its own matches at 2.05 times the direct processing time. [Warm medians](study/science/data/cnn/timing.csv) using one CPU thread on one Mac include normalization, filling, inference and selection. They exclude mask creation, acquisition, transfer and review.
 - **For a new setup**, test known defects and intact fields first. In a [different noisy simulation](study/science/data/transfer/summary.csv), the original direct cutoff found 2,570 of 11,920 targets and flagged **50 of 80 intact fields**. Camera, geometry and labels changed together.
 
 Across [five tested fractions](study/CNN-METHOD.md#all-five-tested-settings), 20% was the first where both direct and local detection reached **90% precision and 75% recall** pooled. Neither passed both targets on noisy views alone. Masks and cutoffs varied, so the minimum remains unknown.
@@ -79,6 +79,8 @@ Jie Fan and Hairong Qi proposed [Challenge 1.25](study/CHALLENGE.md) for [Micros
 
 **Author’s acknowledgment**
 
-William Suan led planning and developed the theory starting Tuesday, December 15. Claude Opus 5.5 and Fable 5.2 wrote all project code, performed calculations and ran experiments as directed. Claude also contributed substantially to video production, repository preparation, and writing.
+William Suan directed the project, set the research questions and priorities, and developed the theoretical results. Claude Code and OpenAI Codex agents wrote nearly all project-specific code, assisted with mathematical calculations and ran computational experiments. Codex also contributed to method design, selection of controls, interpretation, verification, documentation and figures. Claude also contributed to video production, repository preparation and writing.
 
-[Contributions](CONTRIBUTIONS.md) · [Sources, transformations and licenses](study/ATTRIBUTION.md) · [Prior work](study/PRIOR-WORK.md) · [Paper source](paper/README.md)
+The project has not yet granted a license for its own code, and third-party components keep their own terms.
+
+[Work before and during the event](CONTRIBUTIONS.md#work-before-and-during-the-event) · [Sources, transformations and licenses](study/ATTRIBUTION.md) · [Prior work](study/PRIOR-WORK.md) · [Paper source](paper/README.md)

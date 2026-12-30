@@ -31,8 +31,9 @@ def verify(filename):
     require(len(targets) == 97, "Expected 97 synthetic sites")
     saved = json.loads(EXPECTED.read_bytes())
     current = json.loads(filename.read_bytes())
+    require(current["backend"] in ("reference", "native"), "Unknown backend")
     for key in ("schema", "field_id", "percent", "measured_positions", "support_sha256",
-                "observed_sha256", "rule", "backend", "diagnostic_only"):
+                "observed_sha256", "rule", "diagnostic_only"):
         require(saved[key] == current[key], f"Changed {key}")
     for arm, n in (("direct", 99), ("completed", 98)):
         result = current["outputs"][arm]

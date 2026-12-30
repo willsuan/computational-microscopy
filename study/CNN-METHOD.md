@@ -2,7 +2,7 @@
 
 **What can be checked today?** The [notebook](Study.ipynb) starts with the archived comparison. From the repository root, `python3 -IBS check_results.py` verifies counts, precision, recall, F1, timings, Figure 2 and signed contrasts. Tables below come from [all 30 archived rows](science/data/cnn/emseek.csv). The [physical reader](example/README.md) has its own input and predictions.
 
-The paper’s original CNN fitting and inference code, per-field predictions, trained weights and Fourier training path are absent. A later two-model wrapper was tested only with artificial inputs and is excluded. No bundled command reconstructs the original CNN fits, inference times or field-level uncertainty draws. The protocol below describes how to interpret or independently evaluate the design.
+The paper’s original CNN fitting and inference code, per-field predictions, trained weights and Fourier training path are absent. We withheld the trained weights because redistribution rights for models fitted to EMSeek annotations remain unresolved. A later two-model wrapper was tested only with artificial inputs and is excluded. No bundled command reconstructs the original CNN fits, inference times or field-level uncertainty draws. The protocol below describes how to interpret or independently evaluate the design.
 
 ## Data and grouping
 
@@ -61,7 +61,7 @@ Native and noisy views each have 3,133 target appearances. The pooled total of 6
 | 25% | Direct | 6,169 | 5,564 | 605 | 702 | 90.19% | 88.80% | 0.8949 | 0.573 | 53.14 |
 | 25% | Local | 6,153 | 5,558 | 595 | 708 | 90.33% | 88.70% | 0.8951 | 0.570 | 72.89 |
 
-The [timing record](science/data/cnn/timing.csv) indexes the mask by `n`. Warm median wall time on one CPU thread includes normalization, filling where applicable, inference and selection. It excludes mask generation, data transfer, acquisition, I/O, matching and human review. No variant-specific times were archived.
+The [timing record](science/data/cnn/timing.csv) indexes the mask by `n`. Warm median wall time using one CPU thread on one Mac includes normalization, filling where applicable, inference and selection. It excludes mask generation, data transfer, acquisition, I/O, matching and human review. No variant-specific times were archived.
 
 ### Added noise only
 

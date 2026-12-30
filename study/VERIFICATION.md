@@ -8,7 +8,7 @@ The current physical reader is independent of the earlier preparation tools. Gro
 
 A clean local copy without the fitting tools reproduced the five prescribed masks for drawing ID 1. With NumPy 2.3.5 and SciPy 1.17.0 the 20% physical input produced 99 direct candidates and 98 after completion. The notebook’s saved cells have been rearranged to present the CNN comparison first. Original execution numbers and output records are preserved. The [launcher](execute_study.py) compares fresh outputs in reading order against the saved values.
 
-## Earlier independent checks
+## Earlier checks in fresh environments
 
 The following tests concern the original software package, before the changes above. They document the test environment and its limits.
 
@@ -22,9 +22,9 @@ Two fresh copies in paths containing spaces ran on Apple silicon macOS 26.7.3 un
 | `python -IB run.py packet --input ../stem-demo/packet.npy --field-id 1 --fraction 20 --out ../stem-packet.json` | The mask and measured-value digests matched all 209,715 samples. Direct and completed readers listed 99 and 98 candidate sites. |
 | `python -IB run.py compile --out ../native` followed by `python -IB run.py verify --library ../native` | The C++17 build passed with Apple clang 21.0.0. On its separate analytical fixture both native outputs exactly matched the corresponding reference scores and pixel values. This fixture produced 132 and 131 candidates. |
 | `Study.ipynb` in a third isolated environment with the 41 pins in `requirements-notebook-312.txt` | The runner removed 15 stored outputs in memory and executed all seven code cells in a fresh local IPC kernel. The seven HTML tables, seven text streams and PNG matched the stored outputs byte for byte. |
-| `python -IB execute_study.py --out ../rechecked.ipynb` | The supplied launcher also passed independently in a fresh 41-package environment. The output retained all cell text and types. |
+| `python -IB execute_study.py --out ../rechecked.ipynb` | The supplied launcher also passed in a fresh 41-package environment. The output retained all cell text and types. |
 | `python -IB science/figures.py --out rebuilt-figures` | In the separate eleven-package plotting environment, the two PNG and SVG pairs matched all four source files byte for byte. |
 
 The three numerical packages alone do not include a notebook kernel. The launcher's missing-`nbformat` message means that the full `requirements-notebook-312.txt` environment is needed.
 
-The core manifest digest was `fe3986b46077a0738703f03e368318e0f5d2760955026eac06088131e98f1e6e`. All counts above are software fixture results. They cannot establish detection accuracy, physical exposure savings or hardware timing. The independent check used no EMSeek images or private weights and performed no model training. This independent check did not test CNN training. Other hardware and operating systems remain unverified.
+The core manifest digest was `fe3986b46077a0738703f03e368318e0f5d2760955026eac06088131e98f1e6e`. All counts above are software fixture results. They cannot establish detection accuracy, physical exposure savings or hardware timing. These checks used no EMSeek images or private weights and performed no model training. They did not test CNN training. Other hardware and operating systems remain unverified.

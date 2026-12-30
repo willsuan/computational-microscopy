@@ -64,7 +64,7 @@ Fourier filling averaged [0.055 pixels less error](study/science/data/cnn/effect
 
 ### Where the time went
 
-The [warm wall times](study/science/data/cnn/timing.csv#L18-L21) on one CPU thread include normalization, filling where used, inference and selection. Preparation alone took 3.27 ms for direct detection and 21.89 ms for local filling. Overall, direct processing took 26.8% less time than local filling. Fourier took 2.05 times as long as direct detection and exceeded 100 ms.
+The [warm wall times](study/science/data/cnn/timing.csv#L18-L21) using one CPU thread on one Mac include normalization, filling where used, inference and selection. Preparation alone took 3.27 ms for direct detection and 21.89 ms for local filling. Overall, direct processing took 26.8% less time than local filling. Fourier took 2.05 times as long as direct detection and exceeded 100 ms.
 
 The 19.14 ms saving is a difference of medians. The archive has no confidence interval for that difference or noise-specific timings. The clock excluded mask generation, scanning, file access, transfer, matching and human review. Scan time and electron dose savings remain untested.
 

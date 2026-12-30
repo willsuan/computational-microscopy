@@ -29,7 +29,7 @@ python3.12 -IB study/run.py packet --field-id 1 --fraction 20 --arm both \
 python3.12 -IBS study/example/verify.py my-sites.json
 ```
 
-The first command sees only the [measured packet](packet.csv), field identifier and sampling fraction. It does not read targets. The second checks the same support and observed-value hashes, output status, list sizes, gates, ranking, coordinates and scores. Numerical comparisons allow an absolute difference of 0.00001 for positions and scores. Floating-point or ranking differences elsewhere should be investigated before drawing conclusions.
+The first command sees only the [measured packet](packet.csv), field identifier and sampling fraction. It does not read targets. The second accepts the `reference` and `native` backends and checks the same support and observed-value hashes, output status, list sizes, gates, ranking, coordinates and scores. Numerical comparisons allow an absolute difference of 0.00001 for positions and scores. Floating-point or ranking differences elsewhere should be investigated before drawing conclusions.
 
 ## Input and coordinate convention
 
