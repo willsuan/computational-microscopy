@@ -29,6 +29,8 @@ An initial centroid-only gun fit produces a vector of four log-current residuals
 
 The control `no_current` disables the **additional gun-current term**. Every comparison retains current in the common source estimate. The observed interval for the effect of the added term crosses zero on the [63-column comparison](CONFIRMATION.md). The numerical settings are tuned to the public simulator and supply no real detector specification.
 
+On the manufactured example, round-off-sized input changes moved the full fit’s position by roughly 0.1 mm, within its reported SD of 0.42 mm, and the no-current fit’s position by about 2 µm. The study did not measure this sensitivity on the 63 instruments.
+
 ### What belongs to learning
 
 Learning estimates a camera discrepancy and calibrates the reported SDs. A physical inverse estimates the three parameters. The displacement comparison uses the same model family, radial scale and current rule, with an intercept and displacement alone in the regression and its own calibrated widths. The fixed offset is a training mean at each setting. The physical controls omit this radial discrepancy prediction. All inherit the original source fit. None isolates a hypothetical system with no fitted components.

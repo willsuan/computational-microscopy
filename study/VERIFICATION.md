@@ -1,4 +1,4 @@
-# Independent software verification · Microscope geometry
+# Software verification in a fresh environment
 
 The recorded checks used a fresh copy on Apple silicon macOS 26.7.3 with CPython 3.12.12. Start in `study/`, the directory containing [solve.py](solve.py). Separate, newly created environments used the exact package requirements, a clean home, no inherited Python path or system site packages, and one thread per numerical library. The Python package installer used local wheel contents only. Dependency consistency and the installed package set were checked before execution.
 
@@ -12,6 +12,6 @@ The recorded checks used a fresh copy on Apple silicon macOS 26.7.3 with CPython
 
 An early launcher returned a Python traceback when only the four numerical libraries were installed. The revised helper refused both that setup and the standard-library-only setup with exit code 2, named `requirements-notebook.txt`, and left no output.
 
-For the manufactured case, the full correction lowered the numerical score from 0.979419 to 0.962669. The updated axial interval missed the manufactured reference. This adverse result is a regression test, with 49 unchanged non-deflector pairs and zero camera calls. It cannot estimate performance on new instruments.
+For the manufactured case, the full correction lowered the numerical score from 0.979419 to 0.962669. The updated axial interval missed the manufactured reference. The last digits of the updated fit vary between machines because the example is [poorly conditioned](science/METHODS.md#where-current-enters). The regression check allows differences of 0.002 in score and 0.2 mm in height for this update only. These tolerances do not improve accuracy. This adverse result is a regression test, with 49 unchanged non-deflector pairs and zero camera calls. It cannot estimate performance on new instruments.
 
-The solver digest was `7e000664a890d9d5fa1829561b7b85ac51baff749b1cac4bb0e746d2de6cdb69`. This independent check used no simulator sessions, instrument records or external services. Earlier metered evidence remains a separate result. Other platforms and live simulator compatibility require their own checks.
+The solver digest was `7e000664a890d9d5fa1829561b7b85ac51baff749b1cac4bb0e746d2de6cdb69`. This check used no simulator sessions, instrument records or external services. Earlier metered evidence remains a separate result. Other platforms and live simulator compatibility require their own checks.

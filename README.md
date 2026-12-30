@@ -57,6 +57,8 @@ Against displacement alone, error [fell on 42 instruments, tied on two and rose 
 
 **Verify critical alignments independently.** Median absolute error was 181 µm, yet no position interval met an example ±200 µm requirement. Three errors exceeded 2 mm and the largest reached 4.499 mm. Only 26 of 63 instruments had all 52 properties within their intervals. Hardware accuracy and steering gains remain untested.
 
+The same correction gave mean absolute position errors of 248 µm (32 instruments), 147 µm (16) and 601 µm (40) on [three earlier practice panels](study/science/HISTORY.md), and the 40-instrument panel had three fallbacks, two errors above 5 mm and no displacement-only control.
+
 <details>
 <summary>Why 95.3% coverage across properties left most instruments with a miss</summary>
 
@@ -72,6 +74,8 @@ Of 315 entries that the organizer’s nominal reference called unresolved, the o
 
 **Author’s acknowledgment**
 
-William Suan led planning and developed the theory starting Tuesday, December 15. Claude Opus 5.5 and Fable 5.2 wrote all project code, performed calculations and ran experiments as directed. Claude also contributed substantially to video production, repository preparation, and writing.
+William Suan directed the project, set the research questions and priorities, and developed the theoretical results. Claude Code and OpenAI Codex agents wrote nearly all project-specific code, assisted with mathematical calculations and ran computational experiments. Codex also contributed to method design, selection of controls, interpretation, verification, documentation and figures. Claude also contributed to video production, repository preparation and writing.
+
+The owner has not yet granted a license for the project's own code, and third-party components retain their own terms.
 
 [Contributions](CONTRIBUTIONS.md) · [Software credits and licenses](study/ATTRIBUTION.md) · [Prior work](study/PRIOR-WORK.md) · [Practice studies](study/science/HISTORY.md) · [Additional comparisons](follow-up/README.md) · [Paper source](paper/main.tex) · [Supplement source](paper/supplement.tex) · [Build instructions](paper/README.md)

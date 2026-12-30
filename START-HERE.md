@@ -47,7 +47,7 @@ python -m pip check
 python -IB demo.py --output "$work/example-fit.json"
 ~~~
 
-The [manufactured case](study/tests/detached.txt) uses 102 analytical summaries and makes zero camera calls. The baseline matches the constructed 337.700 mm position. The update returns 339.530 mm and its interval misses the target. The score falls from 0.979419 to 0.962669. This example shares equations with the inverse model and illustrates a failure. For your own simulated summaries, follow the [input contract](study/INPUTS.md). The separate [learning example](study/learning/README.md) uses invented data.
+The [manufactured case](study/tests/detached.txt) uses 102 analytical summaries and makes zero camera calls. The baseline matches the constructed 337.700 mm position. The recorded update returned 339.530 mm and its interval missed the target. The score fell from 0.979419 to 0.962669. The last digits of the updated fit vary between machines because the example is [poorly conditioned](study/science/METHODS.md#where-current-enters). This example shares equations with the inverse model and illustrates a failure. For your own simulated summaries, follow the [input contract](study/INPUTS.md). The separate [learning example](study/learning/README.md) uses invented data.
 
 To run all nine notebook cells, stay in the same environment and install the [notebook requirements](study/requirements-notebook.txt). The runner leaves the stored outputs unchanged.
 

@@ -11,7 +11,7 @@ The [Level 3 launcher](solve.py) estimates 52 properties of a simulated electron
 | [Analytical example](tests/detached.txt) | Two fits using 102 manufactured summaries, including one missed position interval | How often that failure occurs on new instruments |
 | [Launcher tests](SOFTWARE.md) | The executable digest and recorded outcomes on a single repeated public fixture | Performance on hardware or hidden competition instruments |
 
-The 63-instrument comparison used one sequence of 102 simulated images per instrument, billed at 51 units. The seven alternatives reused those measurements. After a supervising process stopped, six workers completed the original records. The team reconstructed the combined forecast record before grading. No instrument was replaced or measured again. The [recovery and grading account](evidence/recovery/METHODS.md) explains the conservative CPU charge and the separate environment correction.
+The 63-instrument comparison used one sequence of 102 simulated images per instrument, billed at 51 units. The seven alternatives reused those measurements. After a supervising process stopped, six workers completed the original records. The combined forecast record was reconstructed before grading. No instrument was replaced or measured again. The [recovery and grading account](evidence/recovery/METHODS.md) explains the conservative CPU charge and the separate environment correction.
 
 ## File identities
 

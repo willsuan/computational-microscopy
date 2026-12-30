@@ -23,7 +23,7 @@ Why can a small shift matter? In [free drift](proof/README.md), a ray bent at po
 
 3. The [inverse](study/candidate.py#L62-L94) subtracts $b_3$ from the difference in displacements. This view's [residual scale](study/candidate.py#L17-L20) is $0.5\times0.055=0.0275$ mm. Matching the observed center exactly now gives a scaled residual of $-0.04071/0.0275\approx-1.48$. Zero residual would require a prediction **41 µm farther out on the detector**.
 
-The solver fits position and gain across the accepted views, then estimates rotation from the spot directions. In the [saved run](study/tests/detached.txt), all four views passed screening. The original fit recovered the constructed 337.700 mm position. The update returned 339.530406 mm with a reported standard deviation (SD) of 0.416258 mm. Its two-SD interval of **338.698–340.363 mm** misses the reference by nearly a millimeter at the nearer end.
+The solver fits position and gain across the accepted views, then estimates rotation from the spot directions. In the [saved run](study/tests/detached.txt), all four views passed screening. The original fit recovered the constructed 337.700 mm position. The update returned 339.530406 mm with a reported standard deviation (SD) of 0.416258 mm. Its two-SD interval of **338.698–340.363 mm** misses the reference by nearly a millimeter at the nearer end. The last digits of the updated fit vary between machines because the example is [poorly conditioned](study/science/METHODS.md#where-current-enters).
 
 The 41 µm shift concerns one detector residual. The 1.830 mm axial error comes from the combined fit. There is no fixed conversion between the two. [Run the example](START-HERE.md#run-the-optical-example) to see where the correction fails.
 

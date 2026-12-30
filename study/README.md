@@ -23,7 +23,7 @@ The [class audit](evidence/identifiability/README.md) found that 2,193 of 3,276 
 
 [Research notebook](geometry.ipynb) · [Synthetic learning example](learning/README.md) · [Matched comparisons](evidence/recovery/assessment/contrasts.csv) · [Science and controls](science/README.md) · [Input contract](INPUTS.md) · [Software record](SOFTWARE.md)
 
-[Results overview](RESULTS.html) · [Official task](CHALLENGE.md) · [Prior work](PRIOR-WORK.md) · [Independent verification](VERIFICATION.md) · [Attribution](ATTRIBUTION.md) · [Reproducibility and provenance](RELEASE.md)
+[Results overview](RESULTS.html) · [Official task](CHALLENGE.md) · [Prior work](PRIOR-WORK.md) · [Software verification in a fresh environment](VERIFICATION.md) · [Attribution](ATTRIBUTION.md) · [Reproducibility and provenance](RELEASE.md)
 
 ## Choose the path for your question
 

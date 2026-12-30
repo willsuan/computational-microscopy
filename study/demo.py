@@ -156,6 +156,11 @@ def main():
     print('Both offline stages returned. No fallback used.',support['message'])
     if support['limited'] or support['baseline_limited']:
         print('Incomplete centroid support. Withhold physical interpretation of the fitted position.')
+    import common
+    if any(abs(value-common.NOM['gun_deflector'][key])/common.scale('gun_deflector',key) >= 2.5-1e-5
+           for stage in ('before_optional_gun_update','after_optional_gun_update')
+           for key,(value,_) in result[stage]['estimates']['gun_deflector'].items()):
+        print('An estimate reached its allowed limit. Withhold physical interpretation.')
     if options.input:print('No score computed. No independent target was supplied.')
     print('52 estimates and positive widths checked. All 49 non-gun pairs are unchanged.')
     for caption,key in [('Before optional gun update','before_optional_gun_update'),
