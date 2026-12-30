@@ -1,0 +1,7 @@
+file,original_path,sha256
+studies/tip-wear/data/passive-lines.csv,next/overnight/tip-followup/passive-lines.csv,cd27b2789f6126576bee3220977c7b10e60007c98c1493364acecf5b8ee9f2c3
+studies/tip-wear/data/post-release.csv,next/overnight/tip-followup/post-release.csv,f3af0d76fcaf0e468c53727f2063f8a6e14634ef29aa9b8e26a7c0a434dea37b
+studies/row-gaps/data/scores.csv,round3/1.2/research/scores.csv,bfcbbbfe55303f576f1f7bb4ff1753a4540c41c28cf7eaabb9fc05b51ebd3bff
+studies/twinlitho/data/groups.csv,next/afternoon/litho/preflight/released/groups.csv,a63d539e0e73aed5f29e045335d9afbaaf668563363d7121e5c3c3b87f03340a
+studies/twinlitho/data/summary.csv,next/afternoon/litho/preflight/released/summary.csv,c3cc30d4b263384f3bfe1e79822c00ca1dab8cbdb53431ce317d73a2cf7d3dd7
+studies/twinlitho/data/decision.json,next/afternoon/litho/preflight/released/decision.json,567a09443ca4ad214bcfa0f66009304f677685c4fc560eba2b29a9d817b4703c

@@ -1,0 +1,112 @@
+{
+  "screen_pass": true,
+  "screen": {
+    "coverage": true,
+    "lower": true,
+    "certainty": true,
+    "no_witness": true,
+    "retention": true,
+    "saving": true
+  },
+  "certificate_increment": false,
+  "wins_vs_heuristic": false,
+  "wins_vs_strongest": false,
+  "contrasts": {
+    "all-certificate": {
+      "eligible": [
+        "uniform_relaxed",
+        "uniform",
+        "density",
+        "old_relaxed",
+        "old",
+        "old_portfolio",
+        "hit_only"
+      ],
+      "best_coverage": "hit_only",
+      "coverage_diff": 0.0,
+      "coverage_interval": [
+        0.0,
+        0.0
+      ],
+      "best_waste": "hit_only",
+      "saving_diff": 0.0,
+      "saving_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "qualified-certificate": {
+      "eligible": [
+        "uniform_relaxed",
+        "uniform",
+        "density",
+        "old_relaxed",
+        "old",
+        "old_portfolio",
+        "hit_only"
+      ],
+      "best_coverage": "hit_only",
+      "coverage_diff": 0.0,
+      "coverage_interval": [
+        0.0,
+        0.0
+      ],
+      "best_waste": "hit_only",
+      "saving_diff": 0.0,
+      "saving_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "qualified-heuristic": {
+      "eligible": [
+        "no_predicted_success",
+        "cal_iou",
+        "cal_margin"
+      ],
+      "best_coverage": "no_predicted_success",
+      "coverage_diff": -0.10066666666666668,
+      "coverage_interval": [
+        -0.11166666666666666,
+        -0.09
+      ],
+      "best_waste": "cal_iou",
+      "saving_diff": -0.3669071986409256,
+      "saving_interval": [
+        -0.3796874542257007,
+        -0.3540068546075111
+      ]
+    },
+    "qualified-any": {
+      "eligible": [
+        "uniform_relaxed",
+        "uniform",
+        "density",
+        "old_relaxed",
+        "old",
+        "old_portfolio",
+        "hit_only",
+        "always",
+        "no_predicted_success",
+        "cal_iou",
+        "cal_margin",
+        "uncalibrated"
+      ],
+      "best_coverage": "no_predicted_success",
+      "coverage_diff": -0.10066666666666668,
+      "coverage_interval": [
+        -0.11166666666666666,
+        -0.09
+      ],
+      "best_waste": "cal_iou",
+      "saving_diff": -0.3669071986409256,
+      "saving_interval": [
+        -0.3796874542257007,
+        -0.3540068546075111
+      ]
+    }
+  },
+  "max_support_disagreement": 7.503331289626658e-12,
+  "coupon_ms": 11.046802333333096,
+  "n": 3000
+}
