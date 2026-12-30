@@ -6,7 +6,7 @@ If the earliest recorded data begin at shutdown, use the [18N cooling-only reade
 
 ## Try cycle A
 
-From the repository root in the NumPy and SciPy environment, run
+From `studies/afm-thermal-drift` in the NumPy and SciPy environment, run
 
 ```sh
 python3 -IB operator/full_history.py --example --error-mK 1

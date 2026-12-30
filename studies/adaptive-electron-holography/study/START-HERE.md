@@ -12,7 +12,7 @@ Open [Replay.ipynb](Replay.ipynb) at **sections 2–4**. The software can report
 
 ## Check the numbers without installing packages
 
-From the **repository root**, use CPython 3.12 with its standard library.
+From `studies/adaptive-electron-holography`, use CPython 3.12 with its standard library.
 
 ```sh
 python3.12 -IBS check_acquisition.py

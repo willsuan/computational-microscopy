@@ -2,7 +2,7 @@
 
 [Overview chart](hero.png) · [Worked example](decision.png) · [Main article](Geometry-paper.pdf) · [Analysis](../ANALYSIS.md)
 
-The [comparison script](make_hero.py) reads the saved study tables. Run it from the repository root with Pillow and the fonts shipped with Matplotlib. The reference render used CPython 3.14.0, Pillow 12.1.1 and Matplotlib 3.10.8.
+The [comparison script](make_hero.py) reads the saved study tables. Run it from `studies/electron-microscope-calibration` with Pillow and the fonts shipped with Matplotlib. The reference render used CPython 3.14.0, Pillow 12.1.1 and Matplotlib 3.10.8.
 
 ```sh
 python -B docs/make_hero.py

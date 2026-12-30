@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the archived tables, printed numbers and optional local release clones."""
+"""Check study manifests, archived tables and printed numbers offline."""
 import argparse
 import csv
 import hashlib
@@ -47,7 +47,8 @@ def one(records, **filters):
 
 
 def verify_sources():
-    files = {p.relative_to(ROOT).as_posix() for p in ROOT.glob("studies/*/data/*")}
+    files = {p.relative_to(ROOT).as_posix() for name in PACKS
+             for p in (ROOT / "studies" / name / "data").iterdir()}
     manifest = rows(ROOT / "SOURCES.csv")
     listed = {r["file"] for r in manifest}
     require(files and files == listed and len(listed) == len(manifest),
@@ -246,7 +247,7 @@ def check_numbers(label, text, order, values):
                 f"{label}: {key} printed {token}, expected {expected}")
 
 
-def check_study(study, overview, files):
+def check_study(study, overview, files, python):
     name = study["id"]
     metrics = study["headlines"]
     values = {m["name"]: m["value"] for m in metrics}
@@ -256,6 +257,7 @@ def check_study(study, overview, files):
                 and type(metric["value"]) in (float, int), f"invalid metric {metric['name']}")
     if name in PARKED:
         require(study["check_command"] is None, "unexpected parked check")
+        print(f"SKIPPED {name}: parked, no local evidence pack")
         return
     used = set(study["overview_order"])
     if name in PACKS:
@@ -279,9 +281,9 @@ def check_study(study, overview, files):
         require(set(study["results_order"]) == actual.keys(), f"{link}: incomplete results")
         used.update(study["results_order"])
     else:
-        require(re.fullmatch("[0-9a-f]{40}", study["commit"]), "invalid commit")
+        require(study["path"] == f"studies/{name}", f"unexpected path for {name}")
         require(study["check_command"] == "python3 " + RELEASES[name], "unexpected release command")
-        link = f"{study['repo_url']}/blob/{study['commit']}/ANALYSIS.md"
+        link = f"{study['path']}/ANALYSIS.md"
         if "followup_order" in study:
             followup = [line for line in overview if line.startswith("**What to check next.")]
             check_numbers("README.md follow-up", " ".join(followup), study["followup_order"], values)
@@ -290,31 +292,44 @@ def check_study(study, overview, files):
     require(len(matches) == 1, f"README.md: expected one row linking to {link}")
     check_numbers("README.md", matches[0].rsplit("|", 2)[0], study["overview_order"], values)
     require(used == values.keys(), f"unaccounted README metrics: {used ^ values.keys()}")
+    if name in PACKS:
+        print(f"PASS {name}: tables, registry and both READMEs", flush=True)
+    else:
+        check_release(name, ROOT / study["path"], python)
 
 
-def git(repo, *args):
-    cmd = ["git", "--no-optional-locks", "-C", str(repo), *args]
-    return subprocess.run(cmd, check=True, text=True, stdout=subprocess.PIPE, timeout=30).stdout.strip()
+def snapshot(folder):
+    return {p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in folder.rglob("*") if p.is_file()}
 
 
-def check_repo(study, parent, python):
-    name = study["id"]
-    repo = parent / name
-    require((repo / ".git").exists(), f"missing clone {repo}")
+def check_release(name, folder, python):
+    before = snapshot(folder)
+    lines = (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+    listed = set()
+    for line in lines:
+        digest, path = line.split("  ", 1)
+        require(path in before, f"SHA256SUMS: missing file {path}")
+        require(path not in listed, f"SHA256SUMS: duplicate file {path}")
+        require(before[path] == digest, f"{path}: SHA-256 mismatch")
+        listed.add(path)
+    require(listed, "empty SHA256SUMS")
+    print(f"PASS {name}: {len(listed)} SHA-256 hashes, registry and README", flush=True)
+    if python is not None:
+        try:
+            run_checker(name, folder, python)
+        finally:
+            require(snapshot(folder) == before, f"{name} checker changed study files")
+        print(f"PASS {name}: {RELEASES[name]}, study files unchanged", flush=True)
 
-    def check_tree():
-        head = git(repo, "rev-parse", "HEAD")
-        require(head == study["commit"], f"HEAD {head}, pinned commit {study['commit']}")
-        changes = git(repo, "status", "--porcelain", "--untracked-files=all")
-        require(not changes, f"dirty tree: {changes[:300]}")
 
-    check_tree()
+def run_checker(name, folder, python):
     # Keep interpreter caches, example exports and thermal replay scratch space local.
     with tempfile.TemporaryDirectory(dir=ROOT, prefix=".check-") as scratch:
         env = dict(os.environ, TMPDIR=scratch, TEMP=scratch, TMP=scratch,
                    MPLCONFIGDIR=scratch, XDG_CACHE_HOME=scratch, PYTHONDONTWRITEBYTECODE="1")
         command = [python, *RELEASES[name].split()]
-        with subprocess.Popen(command, cwd=repo, env=env, stdout=subprocess.PIPE,
+        with subprocess.Popen(command, cwd=folder, env=env, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, text=True, errors="replace",
                               start_new_session=True) as proc:
             try:
@@ -326,21 +341,18 @@ def check_repo(study, parent, python):
                     proc.kill()
                 raise ValueError(f"timeout after {TIMEOUT}s") from None
         require(proc.returncode == 0, f"{command} exited {proc.returncode}\n{output[-2000:]}")
-    check_tree()
     require("PASS" in output, "release checker produced no PASS record")
-    return [line for line in output.splitlines() if "SKIPPED" in line]
+    for line in output.splitlines():
+        if "SKIPPED" in line:
+            print(f"{name}: {line}")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repos", type=Path, help="parent directory of all four release clones")
+    parser.add_argument("--full", action="store_true", help="also run the four study checkers")
     parser.add_argument("--python", default=sys.executable, help="Python executable for release checks")
     args = parser.parse_args(argv)
-    failures = []
-
-    def fail(label, exc):
-        failures.append(label)
-        print(f"FAIL {label}: {exc}", flush=True)
+    python = os.path.abspath(args.python) if os.path.dirname(args.python) else args.python
 
     try:
         records = read_json(ROOT / "studies.json")["studies"]
@@ -353,38 +365,22 @@ def main(argv=None):
         files = verify_sources()
         print(f"PASS SOURCES.csv: {len(files)} SHA-256 hashes", flush=True)
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
-        fail("registry or manifest", exc)
+        print(f"FAIL registry or manifest: {exc}")
         print("SKIPPED dependent study and release checks")
         return 1
 
-    for name, study in studies.items():
-        try:
-            check_study(study, overview, files)
-            if name in PACKS:
-                print(f"PASS {name}: tables, registry and both READMEs", flush=True)
-            elif name in PARKED:
-                print(f"SKIPPED {name}: parked, no local evidence pack")
-            elif not args.repos:
-                print(f"SKIPPED {name}: release check requires --repos DIR")
-        except (OSError, ValueError, KeyError, IndexError, TypeError, ArithmeticError, csv.Error) as exc:
-            fail(name, exc)
-            if name in RELEASES:
-                print(f"SKIPPED {name}: release check requires consistent registry and README")
-    if args.repos:
-        python = os.path.abspath(args.python) if os.path.dirname(args.python) else args.python
-        with ThreadPoolExecutor(max_workers=len(RELEASES)) as pool:
-            jobs = {pool.submit(check_repo, studies[name], args.repos, python): name
-                    for name in RELEASES if name not in failures}
-            for job in as_completed(jobs):
-                name = jobs[job]
-                try:
-                    skipped = job.result()
-                    for line in skipped:
-                        print(f"{name}: {line}")
-                    print(f"PASS {name}: pinned, clean, {RELEASES[name]}", flush=True)
-                except (OSError, ValueError, subprocess.SubprocessError) as exc:
-                    fail(name, exc)
-    return int(bool(failures))
+    failed = False
+    with ThreadPoolExecutor(max_workers=len(RELEASES)) as pool:
+        jobs = {pool.submit(check_study, study, overview, files, python if args.full else None): name
+                for name, study in studies.items()}
+        for job in as_completed(jobs):
+            try:
+                job.result()
+            except (OSError, ValueError, LookupError, TypeError, ArithmeticError,
+                    csv.Error, subprocess.SubprocessError) as exc:
+                print(f"FAIL {jobs[job]}: {exc}", flush=True)
+                failed = True
+    return int(failed)
 
 
 if __name__ == "__main__":

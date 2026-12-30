@@ -48,7 +48,7 @@ Each row below uses a distinct set of simulated histories. The seed for a histor
 
 ## Verify the stored evidence
 
-From the repository root, run the [standard-library audit](forecast/check.py).
+From `studies/adaptive-electron-holography`, run the [standard-library audit](forecast/check.py).
 
 ```sh
 python3.12 -IBS study/science/forecast/check.py

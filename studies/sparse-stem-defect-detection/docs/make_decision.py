@@ -1,6 +1,6 @@
 """Render the direct CNN's paired precision and recall from saved counts.
 
-From the repository root run python -B docs/make_decision.py. Uses only the
+From studies/sparse-stem-defect-detection run python -B docs/make_decision.py. Uses only the
 archived table, Pillow and Matplotlib's DejaVu Sans fonts. Reference render
 uses Python 3.14.0, Pillow 12.1.1 and Matplotlib 3.10.8.
 """
@@ -133,7 +133,7 @@ def render(points):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=HERE.parent,
-                        help="Repository containing study/science/data")
+                        help="Study folder containing study/science/data")
     render(observations(parser.parse_args().root))
     out = HERE / "decision.png"
     canvas.resize((2 * W, 2 * H), Image.Resampling.LANCZOS).save(out, optimize=True)

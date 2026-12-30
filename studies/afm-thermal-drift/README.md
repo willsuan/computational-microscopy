@@ -2,7 +2,7 @@
 
 **Four thermometer histories identified the same restart second as an evaluator that knew the entire thermal state.** In 4,096 fresh simulations, our rule waited 290.925 seconds on average, saving **12.85 seconds** over our earlier four-probe bound. Both protected the same 1 nm position tolerance. The comparison assumes exact cold-referenced readings and a defined range of calibration errors.
 
-[Download the offline experiment](https://github.com/willsuan/afm-thermal-drift/archive/refs/heads/main.zip) · [Watch the film](https://youtu.be/KsCJM6JyAuY) · [Use your data](operator/index.html) · [Two-page paper](article/Thermal-Drift-paper.pdf) · [Reproduce the result](cooling/DEMO.md) · [All comparisons](ANALYSIS.md) · [Optional technical supplement](supplement/supplement.pdf)
+[Download the project ZIP](https://github.com/willsuan/computational-microscopy/archive/refs/heads/main.zip) · [Watch the film](https://youtu.be/KsCJM6JyAuY) · [Use your data](operator/index.html) · [Two-page paper](article/Thermal-Drift-paper.pdf) · [Reproduce the result](cooling/DEMO.md) · [All comparisons](ANALYSIS.md) · [Optional technical supplement](supplement/supplement.pdf)
 
 ![Illustration of the simulated AFM and the restart comparison](figures/00-hero.png)
 
@@ -22,7 +22,7 @@
 
 ## Try it in a minute
 
-1. [Download the ZIP](https://github.com/willsuan/afm-thermal-drift/archive/refs/heads/main.zip) and extract the folder. Open `index.html` locally. The interactive examples and plotted data are included. No installation or network is needed.
+1. [Download the ZIP](https://github.com/willsuan/computational-microscopy/archive/refs/heads/main.zip) and unzip it. Open `studies/afm-thermal-drift` in the extracted folder, then open `index.html` locally. The interactive examples and plotted data are included. No installation or network is needed.
 2. Switch between the 64 s and 112 s heating holds. Drag the wait slider. The surface is fixed. The scan changes because the tip moves sideways and vertically as the assembly cools.
 3. Choose **One repeat** at 1 nm. The 64 s hold needs 259 extra seconds. The 112 s hold needs 329. The **Series** button makes a different promise and needs a little longer.
 4. Inspect [the first crossing](cooling/index.html) to see why an apparently small difference in wait matters. Use [the full thermal twin](background/twin/review.html) for internal temperatures, the four virtual sensors, X, Y, Z and the distorted scans.

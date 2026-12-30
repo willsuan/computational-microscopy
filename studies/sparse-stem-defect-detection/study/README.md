@@ -1,8 +1,8 @@
 # Sparse STEM · Physical reader and notebook
 
-[Repository overview](../README.md) · [Root commands](START-HERE.md) · [Archived CNN results](CNN-METHOD.md) · [Evidence guide](RELEASE.md)
+[Study overview](../README.md) · [Study commands](START-HERE.md) · [Archived CNN results](CNN-METHOD.md) · [Evidence guide](RELEASE.md)
 
-**This guide runs the physical readers.** For the paper’s archived CNN timings and detection scores, run `python3 -IBS check_results.py` from the repository root. The demonstration below uses a separate method.
+**This guide runs the physical readers.** For the paper’s archived CNN timings and detection scores, run `python3 -IBS check_results.py` from `studies/sparse-stem-defect-detection`. The demonstration below uses a separate method.
 
 For a WSe₂ analyst with sampled intensities, **is filling the missing pixels worth the time?** This package reads the same positions in two ways. The direct path scores deviations from an estimated lattice using only measured pixels. The comparison path first reconstructs a periodic image, smooths local residuals and restores the measured intensities exactly. Both return candidate sites for review.
 
@@ -18,7 +18,7 @@ For a WSe₂ analyst with sampled intensities, **is filling the missing pixels w
 
 ## Run the example
 
-From the repository root, run `cd study` once. All commands below assume this working directory. Use a **new** output directory for each run. The commands use a Mac or Linux shell and CPython 3.12.12. The physical program needs only NumPy, SciPy and Pillow. Always create the temporary work folder first. If the [pinned packages](requirements.txt) are already available in your current environment, skip the virtual environment creation, activation and package installation. The commands after installation work offline.
+From `studies/sparse-stem-defect-detection`, run `cd study` once. All commands below assume this working directory. Use a **new** output directory for each run. The commands use a Mac or Linux shell and CPython 3.12.12. The physical program needs only NumPy, SciPy and Pillow. Always create the temporary work folder first. If the [pinned packages](requirements.txt) are already available in your current environment, skip the virtual environment creation, activation and package installation. The commands after installation work offline.
 
 ~~~sh
 WORK="$(mktemp -d)"

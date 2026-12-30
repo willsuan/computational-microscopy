@@ -1,6 +1,6 @@
 """Plot the manufactured case from the archived numerical check.
 
-Run python -B docs/make_decision.py from the repository root. Uses Pillow
+Run python -B docs/make_decision.py from studies/electron-microscope-calibration. Uses Pillow
 12.1.1 and the DejaVu fonts shipped with Matplotlib 3.10.8. Only decision.png
 is written. No optical fit, camera call, or fabricated detector pixels.
 
@@ -177,5 +177,5 @@ def render(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=HERE.parent,
-                        help="Repository containing study/ and the archived example")
+                        help="Study folder containing study/ and the archived example")
     render(parser.parse_args().root).save(HERE / "decision.png", optimize=True)

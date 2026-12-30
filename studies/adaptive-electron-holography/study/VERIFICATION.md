@@ -2,7 +2,7 @@
 
 ## Checks on the acquisition comparison
 
-Run these commands in the repository root with the Python standard library.
+Run these commands in `studies/adaptive-electron-holography` with the Python standard library.
 
 ```sh
 python3.12 -IBS check_acquisition.py

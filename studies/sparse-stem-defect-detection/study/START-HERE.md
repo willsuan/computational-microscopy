@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Paper](../docs/Sparse-STEM-paper.pdf) · [Notebook](Study.ipynb) · [Input formats](INPUTS.md) · [Evidence guide](RELEASE.md)
 
-All commands here start at the **repository root**. The [detailed physical reader guide](README.md) instead starts in `study/`.
+All commands here start at `studies/sparse-stem-defect-detection`. The [detailed physical reader guide](README.md) instead starts in `study/`.
 
 ## 1. Verify the archived CNN comparison
 
@@ -47,7 +47,7 @@ printf '%s\n' "$WORK/demo/report.html"
 Open the printed HTML path. The physical direct reader returns 99 candidates on the native 20% drawing, and periodic reconstruction returns 98. The example also exercises all five masks. A withheld result or an empty list cannot rule out a defect.
 
 - For your own recorded packet or labeled full fields, use the same environment and run `cd study` before following the [input guide](INPUTS.md).
-- For more extensive checks, run `python -IB study/run.py verify` from the repository root. See [verification scope](VERIFICATION.md).
+- For more extensive checks, run `python -IB study/run.py verify` from `studies/sparse-stem-defect-detection`. See [verification scope](VERIFICATION.md).
 - To rerun the notebook, use its [separate environment](README.md#reproduce-the-notebook). It checks archived CNN arithmetic, then exercises the physical demonstration and reviews the separate physical studies.
 
 [Statistical limits](STATISTICS.md) · [Sources and notices](ATTRIBUTION.md) · [Research contributions](../CONTRIBUTIONS.md)

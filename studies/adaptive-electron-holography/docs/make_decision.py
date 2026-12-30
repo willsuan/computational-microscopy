@@ -1,6 +1,6 @@
 """Redraw the two noiseless examples in study/Replay.ipynb, section 2.
 
-From the repository root in the notebook environment, run
+From studies/adaptive-electron-holography in the notebook environment, run
     python -IB docs/make_decision.py
 The graph uses the controller's score at each acquired pair. Only the waiting
 policy supplies pairs 5–16. The images are center crops, with one linear scale
@@ -126,7 +126,7 @@ def draw(data, score, saved):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=HERE.parent,
-                        help="Repository containing study/Replay.ipynb")
+                        help="Study folder containing study/Replay.ipynb")
     with tempfile.TemporaryDirectory(dir=HERE) as cache:
         os.environ["MPLCONFIGDIR"] = os.environ["XDG_CACHE_HOME"] = cache
         draw(*examples(parser.parse_args().root))

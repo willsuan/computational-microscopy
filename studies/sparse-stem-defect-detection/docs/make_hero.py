@@ -1,6 +1,6 @@
 """Compare processing time, pooled F1 and own-match position error.
 
-Run python -B docs/make_hero.py from the repository root. Reads only the
+Run python -B docs/make_hero.py from studies/sparse-stem-defect-detection. Reads only the
 bundled tables. No model fitting, simulation or downloads. Rendered using
 CPython 3.14.0, Pillow 12.1.1 and the fonts bundled with Matplotlib 3.10.8.
 """
@@ -144,7 +144,7 @@ def render(root):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=HERE.parent,
-                        help="Repository containing the archived data")
+                        help="Study folder containing the archived data")
     render(parser.parse_args().root)
     out = HERE / "hero.png"
     canvas.resize((2 * W, 2 * H), Image.Resampling.LANCZOS).save(out, optimize=True)

@@ -1,6 +1,6 @@
 # Start in `study/`
 
-These commands assume your current directory contains [solve.py](solve.py). From the repository root, use `cd study` once. The [repository guide](../START-HERE.md) gives the same three routes starting one level up.
+These commands assume your current directory contains [solve.py](solve.py). From `studies/electron-microscope-calibration`, use `cd study` once. The [study guide](../START-HERE.md) gives the same three routes starting one level up.
 
 ## Verify the saved results
 

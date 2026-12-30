@@ -4,7 +4,7 @@ The replay measures mean phase in the right rectangle minus the mean in the left
 
 A scalar is **wrong** if its absolute error exceeds 30 mrad. It is **vulnerable** if the error exceeds 20 mrad, because a further unobserved 10 mrad discrepancy could then spoil it. A ±30 mrad tolerance band expresses a task requirement. It carries no universal confidence level.
 
-From the repository root, `python3.12 -IBS check_acquisition.py` recomputes the frame totals, checks paired report counts and verifies the exact-default comparison. It reads only archived aggregate records and the starter calibration setting. The [five deterministic examples](../README.md#follow-one-decision) illustrate control flow separately.
+From `studies/adaptive-electron-holography`, `python3.12 -IBS check_acquisition.py` recomputes the frame totals, checks paired report counts and verifies the exact-default comparison. It reads only archived aggregate records and the starter calibration setting. The [five deterministic examples](../README.md#follow-one-decision) illustrate control flow separately.
 
 ## What helped across variable conditions
 

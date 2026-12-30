@@ -6,7 +6,7 @@
 </style></head><body><main>
 <nav><span class="k">2.10 &nbsp; / &nbsp; Offline tools</span><a href="../index.html">← Overview</a><a href="../INSTALL.md">Install Python tools</a><a href="../article/Thermal-Drift-paper.pdf">Paper</a></nav>
 <h1>What did you record?</h1>
-<p>Choose the route that fits your data. Open the built-in examples first. Python commands run from the top-level project folder. The examples use simulations and write only to local storage.</p>
+<p>Choose the route that fits your data. Open the built-in examples first. Run Python commands from <code>studies/afm-thermal-drift</code>. The examples use simulations and write only to local storage.</p>
 <div class="note"><strong>No microscope commands are sent.</strong> A temperature check can contradict the model. It cannot certify the instrument. If a source of heat is unrecorded, the mount changes, a sensor resets, or the position zero changes, withhold the repeat estimate and obtain an independent reference.</div>
 <section><div><span class="k">Before a scan · cold ramp</span><h2>Check the holder response</h2><p>The stage rises linearly at 0.5 K per second from cold equilibrium. Supply the first 1–20 complete seconds of baseline-subtracted temperature rises from all four corners, with a simultaneous uncertainty bound.</p><a class="cta" href="ramp.html">Open a local CSV</a></div>
 <div><pre>python3 -IB operator/ramp.py --example --through-s 5</pre><p>The first incompatible second is a reason to investigate. A quiet trace does not rule out a smaller contact change. The error after cold subtraction must cover every channel and tick.</p><a href="RAMP.md">CSV format and refusal rules</a> · <a href="../ramp/index.html">Compare detectors</a></div></section>

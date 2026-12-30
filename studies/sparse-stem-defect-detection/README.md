@@ -8,11 +8,11 @@ Our direct convolutional neural network (CNN) ranked possible defects from spars
 
 **Noise changed the decision.** Direct detection reached 91.3% precision and 82.4% recall across native and noisy views. On noisy views alone it reached 89.7% and 80.7%, missing our 90% precision target. Scan time and dose savings remain untested.
 
-**Try it offline.** Download the repository and open [study/RESULTS.html](study/RESULTS.html) in your browser. Change the sampling fraction and noise level, then compare detections, false calls and CPU time. [Film transcript and subtitles](docs/film/README.md)
+**Try it offline.** Download the repository, enter `studies/sparse-stem-defect-detection` and open [study/RESULTS.html](study/RESULTS.html) in your browser. Change the sampling fraction and noise level, then compare detections, false calls and CPU time. [Film transcript and subtitles](docs/film/README.md)
 
 ## Run
 
-Check the archived CNN results from the repository root. Only Python’s standard library is needed.
+Check the archived CNN results from `studies/sparse-stem-defect-detection`. Only Python’s standard library is needed.
 
 ```sh
 python3 -IBS check_results.py
@@ -59,7 +59,7 @@ At 20% sampling on the [21 EMSeek fields](study/science/EMSEEK.md), the direct l
 <details>
 <summary>Generate and verify predictions on one synthetic drawing</summary>
 
-Use the [Python 3.12 setup](study/START-HERE.md) with [pinned packages](study/requirements.txt). Start at the repository root with an unused output filename.
+Use the [Python 3.12 setup](study/START-HERE.md) with [pinned packages](study/requirements.txt). Start at `studies/sparse-stem-defect-detection` with an unused output filename.
 
 ```sh
 python3.12 -IB study/run.py packet --field-id 1 --fraction 20 --arm both \

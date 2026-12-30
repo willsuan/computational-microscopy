@@ -6,7 +6,7 @@ Use this software to compare acquisition decisions on simulated counts or inspec
 
 ## Set up a local environment
 
-The [standard-library checks](START-HERE.md) need no packages. For numerical work, enter `study/` once from the repository root. Run the remaining commands on this page in that directory, in the same shell.
+The [standard-library checks](START-HERE.md) need no packages. For numerical work, enter `study/` once from `studies/adaptive-electron-holography`. Run the remaining commands on this page in that directory, in the same shell.
 
 ```sh
 cd study

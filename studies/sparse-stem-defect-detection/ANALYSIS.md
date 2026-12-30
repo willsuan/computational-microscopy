@@ -95,7 +95,7 @@ The [physical lattice reader](study/example/README.md) runs on a drawing with 97
 
 On the [21 EMSeek originals](study/science/data/emseek/summary.csv#L114-L115), those physical readers recovered just 28.6% and 19.1% of appearances at 20%. Given exactly [40 inspections per view](study/science/data/emseek/summary.csv#L144-L145), each recovered 1,570 of 6,266. An empty list cannot rule out defects.
 
-From the repository root, `python3 -IBS study/example/verify.py` checks the saved physical coordinates. [Run the physical reader](README.md#run-the-physical-reader) to generate them again. For the archived CNNs, `python3 -IBS check_results.py` checks the [summary arithmetic](paper/METHOD.md) and recorded contrasts. The archive omits the EMSeek images and labels, field-wide CNN fitting and inference code, weights and per-field predictions. It cannot regenerate those fits, timings or bootstrap draws.
+From `studies/sparse-stem-defect-detection`, `python3 -IBS study/example/verify.py` checks the saved physical coordinates. [Run the physical reader](README.md#run-the-physical-reader) to generate them again. For the archived CNNs, `python3 -IBS check_results.py` checks the [summary arithmetic](paper/METHOD.md) and recorded contrasts. The archive omits the EMSeek images and labels, field-wide CNN fitting and inference code, weights and per-field predictions. It cannot regenerate those fits, timings or bootstrap draws.
 
 ## Before relying on a shortlist
 

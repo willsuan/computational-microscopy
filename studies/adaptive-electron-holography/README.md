@@ -10,11 +10,11 @@ On 19,200 simulated attempts, our boosted-tree forecast, Compact, used **13.46% 
 
 Of the 62,048 frames saved against quadratic, **61,784 came from stopping earlier on attempts both forecasts declined**. At the [generator default](#generator-default), fixed collection worked better.
 
-**Try it offline.** Download the repository and open [study/RESULTS.html](study/RESULTS.html) in your browser. Compare the cost of reporting, collecting another pair and declining a measurement. [Film transcript and subtitles](docs/film/README.md)
+**Try it offline.** Download the repository, enter `studies/adaptive-electron-holography` and open [study/RESULTS.html](study/RESULTS.html) in your browser. Compare the cost of reporting, collecting another pair and declining a measurement. [Film transcript and subtitles](docs/film/README.md)
 
 ## Run
 
-Open [Replay.ipynb, sections 2–4](study/Replay.ipynb) to follow a reading, a refusal and a missed recovery. Check the saved results from the repository root with CPython 3.12 and its standard library.
+Open [Replay.ipynb, sections 2–4](study/Replay.ipynb) to follow a reading, a refusal and a missed recovery. Check the saved results from `studies/adaptive-electron-holography` with CPython 3.12 and its standard library.
 
 ```sh
 python3.12 -IBS check_acquisition.py
@@ -24,7 +24,7 @@ Expect `Compact saved 62,048 frames (13.46%) vs quadratic.` The [checker](check_
 
 ### Deterministic demonstration
 
-With the [numerical environment](study/README.md) active, run from the repository root.
+With the [numerical environment](study/README.md) active, run from `studies/adaptive-electron-holography`.
 
 ```sh
 python -IB study/run.py demo

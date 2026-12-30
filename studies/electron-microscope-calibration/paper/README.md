@@ -1,6 +1,6 @@
 # Locating a beam deflector from spot displacement and width
 
-[Two-page summary](../docs/Geometry-paper.pdf) · [YouTube film](https://youtu.be/r6HnwkEKMVk) · [Optional supplement](../docs/Geometry-supplement.pdf) · [Source and code](https://github.com/willsuan/electron-microscope-calibration)
+[Two-page summary](../docs/Geometry-paper.pdf) · [YouTube film](https://youtu.be/r6HnwkEKMVk) · [Optional supplement](../docs/Geometry-supplement.pdf) · [Source and code](https://github.com/willsuan/computational-microscopy/tree/main/studies/electron-microscope-calibration)
 
 [Two-page research paper](../docs/Geometry-paper.pdf) · [Precision supplement](../docs/Geometry-supplement.pdf) · [All 52 properties](../docs/Geometry-supplement.pdf#page=2) · [Article source](main.tex) · [Supplement source](supplement.tex)
 
@@ -10,7 +10,7 @@ After training on 32 separate instruments, we tested the frozen correction on 63
 
 The lower mean error came with **54/63 covered positions versus 55/63** for the separately calibrated displacement-only control. The optional gun-current term entered 48/63 full fits and 46/63 control fits. None of the full fit’s position intervals reached a half-width of 200 µm or less at two reported standard deviations. A critical alignment needs independent verification.
 
-The [full-fit audit](../docs/Geometry-supplement.pdf#page=2) lists normalized mean absolute error, mean interval half-width, coverage and identifiability counts for every property. It uses all 52 rows with `arm=full` in the accompanying repository’s `study/evidence/recovery/assessment/properties.csv`.
+The [full-fit audit](../docs/Geometry-supplement.pdf#page=2) lists normalized mean absolute error, mean interval half-width, coverage and identifiability counts for every property. It uses all 52 rows with `arm=full` in [properties.csv](../study/evidence/recovery/assessment/properties.csv).
 
 ## How strong is the evidence?
 
@@ -27,7 +27,7 @@ In this directory, run `sh build.sh` with pdfLaTeX, NewTX, TikZ and the standard
 
 ## Find the code and evidence
 
-Paths in this section start at the root of the accompanying research repository. Choose the appropriate route for the question.
+Paths in this section start at `studies/electron-microscope-calibration`. Choose the appropriate route for the question.
 
 | Task | Environment and starting point | Scope |
 |---|---|---|

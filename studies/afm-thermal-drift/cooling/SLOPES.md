@@ -112,7 +112,7 @@ unknown heat input and new thermal couplings require separate evidence.
 The [algebra fixture](check_decay16.py) checks an independent sequential
 recurrence, including the equal-pole limit, two-reading causality, cold
 bias cancellation and the 1,801-tick shape. It loads no episode data.
-Run it from the repository root.
+Run it from `studies/afm-thermal-drift`.
 
 ```sh
 python3 -IB cooling/check_decay16.py

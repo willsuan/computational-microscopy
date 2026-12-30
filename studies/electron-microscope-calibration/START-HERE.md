@@ -1,6 +1,6 @@
 # Run the Geometry project
 
-Start each route in a fresh POSIX shell at the [repository root](README.md). Only the last route uses the simulator. The numerical environments were [tested on Apple silicon](study/VERIFICATION.md). Already inside `study/`? Use the [study guide](study/START-HERE.md).
+Start each route in a fresh POSIX shell at [`studies/electron-microscope-calibration`](README.md). Only the last route uses the simulator. The numerical environments were [tested on Apple silicon](study/VERIFICATION.md). Already inside `study/`? Use the [study guide](study/START-HERE.md).
 
 ## Check the saved comparison
 
@@ -20,7 +20,7 @@ The [first check](verify_results.py) uses the [archived checker](study/science/c
 
 **The 79–196 µm interval comes from the archive.** The [resampling protocol](study/evidence/recovery/METHODS.md#scoring-and-uncertainty) used 100,000 draws of 63 whole instruments with replacement, keeping the methods paired, and took the 2.5th and 97.5th percentiles. The seed was 196262316241. The package lacks individual paired errors, so the checker displays the [recorded endpoints](study/evidence/recovery/assessment/contrasts.csv) and cannot regenerate them.
 
-For separate detailed checks of the 416 property rows, 56 contrasts, two summaries of instrument triples and the [class audit](study/evidence/identifiability/README.md), run the following from the repository root.
+For separate detailed checks of the 416 property rows, 56 contrasts, two summaries of instrument triples and the [class audit](study/evidence/identifiability/README.md), run the following from `studies/electron-microscope-calibration`.
 
 ~~~sh
 python3.12 -IBS study/science/check63.py

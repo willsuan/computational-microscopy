@@ -1,6 +1,6 @@
 # Evidence guide · Sparse STEM
 
-[Repository overview](../README.md) · [Run the checks](START-HERE.md) · [Interactive results](RESULTS.html) · [Table index](science/data/README.md)
+[Study overview](../README.md) · [Run the checks](START-HERE.md) · [Interactive results](RESULTS.html) · [Table index](science/data/README.md)
 
 **Which time belongs to which reader?** The paper reports an archived convolutional neural network (CNN). The demonstration runs a physical lattice reader. Both studies use sparse observations, but the tasks, timing boundaries and populations differ.
 

@@ -1,6 +1,6 @@
 # Reproduce the decision
 
-This is an offline research bundle. Read [INSTALL.md](INSTALL.md) for the Python environment. The interactive pages run without Python. The commands below assume you are in the top-level extracted directory.
+This is an offline research bundle. Read [INSTALL.md](INSTALL.md) for the Python environment. The interactive pages run without Python. Run the commands below from `studies/afm-thermal-drift`.
 
 ## A short path through the evidence
 

@@ -1,6 +1,6 @@
 # Microscope geometry reconstruction · Challenge 2.4
 
-**The Level 3 entry point is [study/solve.py](solve.py).** Run the commands on this page from `study/`. If you are at the repository root, start with `cd study` or use the [repository run guide](../START-HERE.md). The `legacy/` directory contains dependencies of this launcher.
+**The Level 3 entry point is [study/solve.py](solve.py).** Run the commands on this page from `study/`. If you are at `studies/electron-microscope-calibration`, start with `cd study` or use the [study run guide](../START-HERE.md). The `legacy/` directory contains dependencies of this launcher.
 
 From 102 camera images, the solver estimates 52 properties of a simulated electron microscope. On 63 public practice instruments, adding spot width and recalibrating the fit lowered the gun deflector’s mean absolute axial error by **23%**, from **582 to 448 µm** compared with displacement regression.
 
@@ -75,7 +75,7 @@ For these two idealized files, “height” means the axial position of the gun 
 
 The “Not metered” note in the launcher and its help predates the [engineering check on one repeated public fixture](SOFTWARE.md). That check covered four software paths. The [63-instrument calibration comparison](science/CONFIRMATION.md) was a separate study. Neither used hidden instruments.
 
-For an authorized challenge run, use [the pinned solver dependencies](requirements-solver.txt) in a separate Python 3.12.12 environment. Supply the two complete trusted upstream trees, [MLM3](https://github.com/christophys/MLM3_Challenges/tree/a0e4aeb06f9b2c3afc5e7696eb58410f3ee73bab) and [EDMORE](https://github.com/ben-mengz/EDMORE/tree/324595b30937f25ed0a83df09bc4f7fa627252bd). Keep the kit outside those trees to avoid import shadowing. Export `MLM3` and `EDMORE` as absolute paths to the two checkout roots. Do not point them at a subpackage. The static check reads only selected files and installed package versions. The commands below use a local wheel directory in `WHEELHOUSE`. To install from a package index, use the [repository setup](../START-HERE.md#run-the-level-3-solver).
+For an authorized challenge run, use [the pinned solver dependencies](requirements-solver.txt) in a separate Python 3.12.12 environment. Supply the two complete trusted upstream trees, [MLM3](https://github.com/christophys/MLM3_Challenges/tree/a0e4aeb06f9b2c3afc5e7696eb58410f3ee73bab) and [EDMORE](https://github.com/ben-mengz/EDMORE/tree/324595b30937f25ed0a83df09bc4f7fa627252bd). Keep the kit outside those trees to avoid import shadowing. Export `MLM3` and `EDMORE` as absolute paths to the two checkout roots. Do not point them at a subpackage. The static check reads only selected files and installed package versions. The commands below use a local wheel directory in `WHEELHOUSE`. To install from a package index, use the [study setup](../START-HERE.md#run-the-level-3-solver).
 
 ```sh
 python3.12 -m venv ../geometry-solver-env

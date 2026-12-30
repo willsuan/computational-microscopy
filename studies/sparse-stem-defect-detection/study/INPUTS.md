@@ -1,6 +1,6 @@
 # Input and output guide
 
-Start with [the physical reader example](README.md#run-the-example). The commands below run from `study/` in that environment and reuse its shell variable `WORK`. If you followed the [root quick start](START-HERE.md), run `cd study` once before continuing. Use local trusted files, anonymous IDs and a new destination each time. Reports and coordinate lists can contain private information.
+Start with [the physical reader example](README.md#run-the-example). The commands below run from `study/` in that environment and reuse its shell variable `WORK`. If you followed the [study quick start](START-HERE.md), run `cd study` once before continuing. Use local trusted files, anonymous IDs and a new destination each time. Reports and coordinate lists can contain private information.
 
 ## 1. Recorded sparse field
 

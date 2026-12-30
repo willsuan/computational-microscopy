@@ -1,6 +1,6 @@
 # When to report phase contrast in off-axis electron holography
 
-[Two-page summary](../docs/Holography-paper.pdf) · [YouTube film](https://youtu.be/7GrlNvtOT88) · [Optional supplement](../docs/Holography-supplement.pdf) · [Source and code](https://github.com/willsuan/adaptive-electron-holography)
+[Two-page summary](../docs/Holography-paper.pdf) · [YouTube film](https://youtu.be/7GrlNvtOT88) · [Optional supplement](../docs/Holography-supplement.pdf) · [Source and code](https://github.com/willsuan/computational-microscopy/tree/main/studies/adaptive-electron-holography)
 
 William Suan · Microscopy Hackathon 3 · Challenge 3.20
 
@@ -21,7 +21,7 @@ The build uses pdfLaTeX with shell escape disabled, NewTX, TikZ and the bundled 
 
 ## Follow the acquisition evidence
 
-Paths in the paper are relative to the project root. When using a source-only copy, the paper compiles without the project repository. The paths below locate the full research records in that repository.
+Paths in the paper and below start in `studies/adaptive-electron-holography`. You can compile the paper from a source-only copy.
 
 1. **Decision replay.** Begin with `study/Replay.ipynb`, sections 2–4. Two deterministic examples share the same first eight pairs. A controller that declines at pair four cannot know which will brighten. These examples explain the logic. The benchmark uses different data.
 2. **Measured reference check.** Figure 1 adapts Alexander Clausen and Malika Khelfallah’s [Off-axis electron holography stacks and reconstruction results](https://doi.org/10.5281/zenodo.21108532), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include registration, Fourier filtering, changes of demodulation origin, phase integration, false color and region outlines. Colors saturate at ±4 rad. All three reconstructions use the same 30 specimen and 30 vacuum frames. In `study/science/reference/origins.csv`, use amplitude registration, the all-frame group and 64-bin aperture. The signed difference after ramp removal is −0.887 mrad. Figure 1 gives the absolute magnitude. The physical sign is undetermined.

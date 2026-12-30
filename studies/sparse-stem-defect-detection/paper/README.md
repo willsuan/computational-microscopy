@@ -1,6 +1,6 @@
 # Direct defect detection in simulated sparse STEM scans
 
-[Two-page summary](../docs/Sparse-STEM-paper.pdf) · [YouTube film](https://youtu.be/cys2e4vzr1Y) · [Optional supplement](../docs/Sparse-STEM-supplement.pdf) · [Source and code](https://github.com/willsuan/sparse-stem-defect-detection)
+[Two-page summary](../docs/Sparse-STEM-paper.pdf) · [YouTube film](https://youtu.be/cys2e4vzr1Y) · [Optional supplement](../docs/Sparse-STEM-supplement.pdf) · [Source and code](https://github.com/willsuan/computational-microscopy/tree/main/studies/sparse-stem-defect-detection)
 
 William Suan · Microscopy Hackathon 3 · Challenge 1.25, proposed by Jie Fan and Hairong Qi
 
@@ -17,7 +17,7 @@ The [methods and arithmetic guide](METHOD.md) explains how to reconstruct the pa
 
 ## What the aggregates describe
 
-The main comparison is the archived, fixed-mask convolutional neural network (CNN) study. It uses 21 previously studied simulated EMSeek originals and two observation conditions. It differs from the runnable physical lattice-reader demonstration. See `study/science/EMSEEK.md` for the evidence and `study/ATTRIBUTION.md` for sources and contributions in the accompanying repository.
+The main comparison is the archived, fixed-mask convolutional neural network (CNN) study. It uses 21 previously studied simulated EMSeek originals and two observation conditions. It differs from the runnable physical lattice-reader demonstration. See `study/science/EMSEEK.md` for the evidence and `study/ATTRIBUTION.md` for sources and contributions in `studies/sparse-stem-defect-detection`.
 
 - sampling.csv supplies Figure 2. The detector is held fixed to the direct CNN. Both recall and precision compare pooled native and noisy views with the noisy subset alone. These two groups overlap. The inputs correspond to the pooled and read_noise rows in study/science/data/cnn/emseek.csv.
 - comparison.csv records the aggregate results in Table 1. direct, local_marked and marked identify the direct, local filling and Fourier filling pipelines, respectively. The latter two always retain observed samples and mask. Each CNN was fitted separately. The measurement grid in Figure 1 is schematic. The study data in Table 1 are pooled aggregates. No raw scan or annotation records, activation traces or CNN weights are included.

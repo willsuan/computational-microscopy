@@ -10,11 +10,11 @@ Our [Level 3 solver](study/solve.py) estimates **52 properties from 102 images**
 
 [Optional supplement · all 52 properties](docs/Geometry-supplement.pdf#page=2) · [Source rows (`arm=full`)](study/evidence/recovery/assessment/properties.csv) · [Gains and losses](docs/paired-changes.md)
 
-**Try it offline.** Download the repository and open [study/RESULTS.html](study/RESULTS.html) in your browser. Change the fit and see which result improves, then check what the position interval permits. [Film transcript and subtitles](docs/film/README.md)
+**Try it offline.** Download the repository, enter `studies/electron-microscope-calibration` and open [study/RESULTS.html](study/RESULTS.html) in your browser. Change the fit and see which result improves, then check what the position interval permits. [Film transcript and subtitles](docs/film/README.md)
 
 ## Run
 
-From the repository root, check the saved comparison with CPython 3.12 and its standard library.
+From `studies/electron-microscope-calibration`, check the saved comparison with CPython 3.12 and its standard library.
 
 ```sh
 python3.12 -IBS verify_results.py

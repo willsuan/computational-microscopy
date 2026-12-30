@@ -2,7 +2,7 @@
 
 **When can a second AFM scan start?** Study 16C compares the scan after a heating history with a cold-start scan at the same 16,384 pixel times. The limit is **1 nm in XYZ displacement** at every pixel, for the selected whole-second wait and all longer waits. The first pixel comes 96.0041015625 s into the next 256 s cycle. This is a simulated comparison for one subsequent scan.
 
-From the repository root in the numerical environment (CPython 3.12, NumPy 2.3.5 and SciPy 1.17.0), run
+From `studies/afm-thermal-drift` in the numerical environment (CPython 3.12, NumPy 2.3.5 and SciPy 1.17.0), run
 
 ```sh
 python -IB cooling/demo.py

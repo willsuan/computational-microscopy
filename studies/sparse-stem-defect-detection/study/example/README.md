@@ -4,7 +4,7 @@
 
 ## Inspect the example without installing packages
 
-Run from the repository root with Python’s standard library.
+Run from `studies/sparse-stem-defect-detection` with Python’s standard library.
 
 ```sh
 python3 -IBS study/example/verify.py
@@ -21,7 +21,7 @@ The direct path issued 99 candidates, including two false calls. The completion 
 
 ## Run the detector and compare
 
-Use the [Python 3.12 environment](../START-HERE.md) with NumPy, SciPy and Pillow. Run from the repository root with a fresh output filename.
+Use the [Python 3.12 environment](../START-HERE.md) with NumPy, SciPy and Pillow. Run from `studies/sparse-stem-defect-detection` with a fresh output filename.
 
 ```sh
 python3.12 -IB study/run.py packet --field-id 1 --fraction 20 --arm both \

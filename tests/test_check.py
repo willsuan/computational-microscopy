@@ -1,4 +1,4 @@
-"""Exercise the command line on disposable copies without a release checkout."""
+"""Exercise the command line with real packs and tiny stand-ins for the four released studies."""
 import hashlib
 import json
 import shutil
@@ -18,7 +18,23 @@ class CheckTests(unittest.TestCase):
         self.root = Path(temp.name)
         for filename in ("README.md", "check.py", "SOURCES.csv", "studies.json"):
             shutil.copyfile(ROOT / filename, self.root / filename)
-        shutil.copytree(ROOT / "studies", self.root / "studies")
+        for study in json.loads((self.root / "studies.json").read_text())["studies"]:
+            if study["status"] == "evidence pack":
+                path = Path("studies") / study["id"]
+                shutil.copytree(ROOT / path, self.root / path)
+            elif study["status"] == "released":
+                folder = self.root / study["path"]
+                (folder / "data").mkdir(parents=True)
+                (folder / "data/result").write_bytes(b"saved")
+                script = folder / study["check_command"].split()[-1]
+                script.write_text("from pathlib import Path\nassert Path('data/result').is_file()\nprint('PASS')\n")
+                self.manifest(folder)
+        self.afm = self.root / "studies/afm-thermal-drift"
+
+    def manifest(self, folder):
+        entries = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(folder).as_posix()}\n"
+                   for p in folder.rglob("*") if p.is_file() and p.name != "SHA256SUMS"]
+        (folder / "SHA256SUMS").write_text("".join(entries))
 
     def run_check(self, *args, expected=1):
         result = subprocess.run([sys.executable, "-B", "check.py", *args], cwd=self.root,
@@ -33,10 +49,11 @@ class CheckTests(unittest.TestCase):
         self.assertIn(old, text)
         path.write_text(text.replace(old, new, 1), encoding="utf-8")
 
-    def test_default_checks_packs_and_marks_skips(self):
+    def test_default_checks_packs_and_manifests(self):
         output = self.run_check(expected=0)
         self.assertIn("PASS row-gaps", output)
-        self.assertIn("SKIPPED afm-thermal-drift", output)
+        self.assertIn("PASS afm-thermal-drift: 2 SHA-256 hashes", output)
+        self.assertNotIn("study files unchanged", output)
         self.assertIn("SKIPPED cascades", output)
 
     def test_changed_data(self):
@@ -72,21 +89,38 @@ class CheckTests(unittest.TestCase):
         self.assertIn("passed and caught 58/144.", output)
         self.assertIn("saved 23.29% of gross waste", output)
 
-    def test_wrong_pin(self):
-        studies = json.loads((self.root / "studies.json").read_text())["studies"]
-        # Detached test HEADs supply revision IDs without creating commits or running a release.
-        for study in studies:
-            if study["status"] != "released":
-                continue
-            repo = self.root / study["id"]
-            subprocess.run(["git", "init", "--quiet", repo], check=True)
-            (repo / ".git/HEAD").write_text(study["commit"] + "\n")
-            for filename in ("studies.json", "README.md"):
-                self.replace(filename, study["commit"], "a" * 40)
-        output = self.run_check("--repos", ".")
-        for study in studies:
-            if study["status"] == "released":
-                self.assertIn(f"FAIL {study['id']}: HEAD {study['commit']}, pinned commit", output)
+    def test_changed_study_file(self):
+        (self.afm / "data/result").write_bytes(b"other")
+        self.assertIn("data/result: SHA-256 mismatch", self.run_check())
+
+    def test_missing_study_file(self):
+        (self.afm / "data/result").unlink()
+        self.assertIn("missing file data/result", self.run_check())
+
+    def test_duplicate_manifest_entry(self):
+        manifest = self.afm / "SHA256SUMS"
+        manifest.write_bytes(manifest.read_bytes() * 2)
+        self.assertIn("SHA256SUMS: duplicate file", self.run_check())
+
+    def test_changed_release_number(self):
+        self.replace("README.md", "12.849 s", "12.848 s")
+        self.assertIn("saved printed 12.848, expected 12.849", self.run_check())
+
+    def test_changed_release_registry(self):
+        self.replace("studies.json", '"value": 4096,', '"value": 4095,')
+        self.assertIn("matches printed 4,096, expected 4095", self.run_check())
+
+    def test_full_runs_in_study_folders(self):
+        output = self.run_check("--full", "--python", sys.executable, expected=0)
+        self.assertEqual(output.count("study files unchanged"), 4)
+        self.assertIn("SKIPPED cascades", output)
+        self.assertFalse(list(self.root.glob(".check-*")))
+
+    def test_full_detects_checker_write(self):
+        with (self.afm / "verify.py").open("a") as script:
+            script.write("Path('data/result').write_bytes(b'other')\n")
+        self.manifest(self.afm)
+        self.assertIn("checker changed study files", self.run_check("--full"))
 
 
 if __name__ == "__main__":

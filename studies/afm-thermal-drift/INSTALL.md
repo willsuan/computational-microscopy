@@ -6,7 +6,7 @@ For a browser-only cold-ramp comparison, use [Check a CSV](operator/ramp.html). 
 
 Use **64-bit CPython 3.12.12** to match the Apple silicon macOS reference environment. The [four direct dependencies](requirements.txt) are NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8 and Pillow 13.0.0. The [full plotting environment](background/twin/replay/software/requirements.txt) also pins transitive packages. For the marker reader alone, use [its two-package file](marker-reader/requirements.txt).
 
-Run commands from the repository root. Keep the virtual environment outside the archive. Choose an unused environment directory.
+Run commands from `studies/afm-thermal-drift`. Keep the virtual environment outside the study folder. Choose an unused environment directory.
 
 **macOS or Linux**
 
