@@ -18,6 +18,11 @@ class CheckTests(unittest.TestCase):
         self.root = Path(temp.name)
         for filename in ("README.md", "check.py", "SOURCES.csv", "studies.json"):
             shutil.copyfile(ROOT / filename, self.root / filename)
+        # The miniature releases have no source tables. Check invocation here.
+        analysis = self.root / "across-studies"
+        analysis.mkdir()
+        (analysis / "analyze.py").write_text(
+            "import sys\nassert sys.argv[1:] == ['--check']\nprint('PASS cross-study analysis')\n")
         for study in json.loads((self.root / "studies.json").read_text())["studies"]:
             if study["status"] == "evidence pack":
                 path = Path("studies") / study["id"]
@@ -55,6 +60,11 @@ class CheckTests(unittest.TestCase):
         self.assertIn("PASS afm-thermal-drift: 2 SHA-256 hashes", output)
         self.assertNotIn("study files unchanged", output)
         self.assertIn("SKIPPED cascades", output)
+        self.assertIn("PASS cross-study analysis", output)
+
+    def test_cross_study_failure_propagates(self):
+        (self.root / "across-studies/analyze.py").write_text("raise SystemExit(1)\n")
+        self.assertIn("FAIL cross-study analysis", self.run_check())
 
     def test_changed_data(self):
         with (self.root / "studies/row-gaps/data/scores.csv").open("ab") as stream:

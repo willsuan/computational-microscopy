@@ -2,6 +2,8 @@
 
 When can a microscope repeat a scan, stop collecting images or skip a write? This project brings together seven studies. Each compares a decision with a simpler rule under the same measurement constraints. The comparisons below use simulations unless stated otherwise. The row-gap study masks public measured images. None of these results validates an instrument or a hardware saving.
 
+The [cross-study analysis](across-studies/ANALYSIS.md) asks when a more complicated method earns its place. It compares each gain with a stronger simple rule, checks what changed across conditions and reports costs on other measures.
+
 ## Can we trust the instrument?
 
 | Question | Main comparison | Main limit | Evidence |
@@ -30,7 +32,7 @@ When can a microscope repeat a scan, stop collecting images or skip a write? Thi
 
 ## Verify the records
 
-From the repository root, run `python3 check.py` with Python 3.10 or later. It uses only the standard library. It checks the four study manifests and the [pack hashes](SOURCES.csv), recalculates the three packs and compares [studies.json](studies.json) with the overview and pack READMEs. It computes exact binomial limits and reads archived bootstrap endpoints.
+From the repository root, run `python3 check.py` with Python 3.10 or later. It uses only the standard library. It checks the four study manifests and the [pack hashes](SOURCES.csv), recalculates the three packs and compares [studies.json](studies.json) with the overview and pack READMEs. It also checks the cross-study tables and figure against the saved study tables. Run `python3 across-studies/analyze.py` to rebuild them. It computes exact binomial limits and reads archived bootstrap endpoints.
 
 The registry gives each calculation. Release sources start in the listed study folder. Original pack and parked study paths start at the archived workspace root.
 

@@ -380,6 +380,13 @@ def main(argv=None):
                     csv.Error, subprocess.SubprocessError) as exc:
                 print(f"FAIL {jobs[job]}: {exc}", flush=True)
                 failed = True
+    analysis = ROOT / "across-studies" / "analyze.py"
+    try:
+        subprocess.run([sys.executable, "-B", str(analysis), "--check"], cwd=ROOT,
+                       check=True, timeout=TIMEOUT)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"FAIL cross-study analysis: {exc}", flush=True)
+        failed = True
     return int(failed)
 
 

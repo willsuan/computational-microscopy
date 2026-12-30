@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1174" viewBox="0 0 700 1174" role="img" aria-labelledby="title desc">
+<title id="title">Main and other results by method</title>
+<desc id="desc">Markers follow the evidence table. Hollow symbols lack an interval. Parts of a main panel are excluded.</desc>
+<rect width="700" height="1174" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112e45">
+<text x="12" y="25" font-size="20" font-weight="700">Where did the extra step help?</text>
+<g transform="translate(19 49)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>gain</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<text x="34" y="54" font-size="13" font-weight="400">Gain</text>
+<g transform="translate(100 49)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>loss</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<text x="115" y="54" font-size="13" font-weight="400">Loss</text>
+<g transform="translate(175 49)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>no clear difference</title><circle r="5.7"/></g>
+<text x="190" y="54" font-size="13" font-weight="400">No clear difference</text>
+<g transform="translate(354 49)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="#255995"><title>same result</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+<text x="369" y="54" font-size="13" font-weight="400">Same result</text>
+<g transform="translate(490 49)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>No interval</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<text x="506" y="54" font-size="13" font-weight="400">Hollow = no interval</text>
+<text x="12" y="81" font-size="14" font-weight="700">Method</text>
+<text x="253" y="81" font-size="14" font-weight="700">Main</text>
+<text x="322" y="81" font-size="14" font-weight="700">Other tests</text>
+<rect x="6" y="90" width="688" height="26" fill="#e4eff2"/>
+<text x="13" y="108" font-size="14" font-weight="700">AFM temperature and position</text>
+<g id="method-T1"><path d="M6 143H694 M301 116v27" stroke="#dce5e9"/>
+<text x="14" y="135" font-size="14" font-weight="400">Ridge restart</text>
+<g transform="translate(269 130)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Ridge restart, main, 1 mK vs Calibrated thermal score · gain +0.204 s [0.116, 0.292]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 130)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Ridge restart, change, 3 mK · loss −5.706 s [−5.870, −5.535]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(357 130)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Ridge restart, change, +1 mK · loss −5.292 s [−5.536, −5.052]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(382 130)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Ridge restart, change, −1 mK · gain +2.620 s [2.529, 2.708]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(407 130)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Ridge restart, change, +3 mK · loss −4.156 s [−4.500, −3.823]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(432 130)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Ridge restart, change, −3 mK · loss −2.237 s [−2.745, −1.727]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-T2"><path d="M6 171H694 M301 144v27" stroke="#dce5e9"/>
+<text x="14" y="163" font-size="14" font-weight="400">Joint heating fit</text>
+<g transform="translate(269 158)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Joint heating fit, main, 1 mK vs Combined heating bounds · no clear difference +0.0039 s [0, 0.0098]</title><circle r="5.7"/></g>
+<g transform="translate(332 158)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Joint heating fit, change, 3 mK · no clear difference +0.0020 s [0, 0.0059]</title><circle r="5.7"/></g>
+<g transform="translate(357 158)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="#255995"><title>Joint heating fit, change, irregular 1 mK · same result 0 s [0, 0]</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+<g transform="translate(382 158)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Joint heating fit, change, irregular 3 mK · gain +0.1055 s [0.0586, 0.1680]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-T3"><path d="M6 199H694 M301 172v27" stroke="#dce5e9"/>
+<text x="14" y="191" font-size="14" font-weight="400">Cooling rate refinement</text>
+<g transform="translate(269 186)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Cooling rate refinement, main, exact readings vs Slowest allowed rate · gain +4.700 s [4.620, 4.780]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 186)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Cooling rate refinement, change, shifted, exact · better* +4.578 s*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 186)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="white"><title>Cooling rate refinement, change, shifted, 1 mK · same result 0 s*</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+</g>
+<g id="method-T4"><path d="M6 227H694 M301 200v27" stroke="#dce5e9"/>
+<text x="14" y="219" font-size="14" font-weight="400">Signed contact screen</text>
+<g transform="translate(269 214)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed contact screen, main, 3 mK, 25% loss vs Common rate · gain +12.70 pp [10.64, 14.84]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 214)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed contact screen, change, 1 mK, 10% loss · gain +1.86 pp [1.07, 2.73]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 214)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed contact screen, change, 1 mK, 25% loss · gain +6.25 pp [4.79, 7.81]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 214)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="#255995"><title>Signed contact screen, change, 1 mK, 50% loss · same result 0 pp [0, 0]</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+<g transform="translate(407 214)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed contact screen, change, 3 mK, 10% loss · gain +0.39 pp [0.10, 0.78]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(432 214)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="#255995"><title>Signed contact screen, change, 3 mK, 50% loss · same result 0 pp [0, 0]</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+</g>
+<g id="method-T5"><path d="M6 255H694 M301 228v27" stroke="#dce5e9"/>
+<text x="14" y="247" font-size="14" font-weight="400">Signed lag restart</text>
+<g transform="translate(269 242)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed lag restart, main, 1 mK vs Earliest of three bounds · gain +3.930 s [3.790, 4.078]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 242)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed lag restart, change, 3 mK · gain +1.113 s [1.015, 1.214]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 242)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed lag restart, change, irregular heating · gain +5.641 s [5.445, 5.850]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 242)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed lag restart, change, irregular +1 mK · gain +8.600 s [8.160, 9.037]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(407 242)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Signed lag restart, change, irregular −1 mK · gain +5.891 s [5.717, 6.064]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-T6"><path d="M6 283H694 M301 256v27" stroke="#dce5e9"/>
+<text x="14" y="275" font-size="14" font-weight="400">Regression hybrid</text>
+<g transform="translate(269 270)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Regression hybrid, main, exact readings vs Calibrated decay and history · gain +0.052 s [0.043, 0.060]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 270)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Regression hybrid, change, shifted, exact · better* +0.010 s*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-T7"><path d="M6 311H694 M301 284v27" stroke="#dce5e9"/>
+<text x="14" y="303" font-size="14" font-weight="400">Running offset median</text>
+<g transform="translate(269 298)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Running offset median, main, measured approaches vs Setup median · no clear difference +0.0159 nm [−0.0059, 0.0673]</title><circle r="5.7"/></g>
+</g>
+<g id="method-T8"><path d="M6 339H694 M301 312v27" stroke="#dce5e9"/>
+<text x="14" y="331" font-size="14" font-weight="400">Common rate screen</text>
+<g transform="translate(269 326)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Common rate screen, main, 3 mK, 25% loss vs Separate reading limits · better* +14.65 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 326)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Common rate screen, change, 1 mK, 10% loss · better* +0.88 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 326)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Common rate screen, change, 1 mK, 25% loss · better* +18.75 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 326)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="white"><title>Common rate screen, change, 1 mK, 50% loss · same result 0 pp*</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+<g transform="translate(407 326)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Common rate screen, change, 3 mK, 10% loss · better* +0.10 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(432 326)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Common rate screen, change, 3 mK, 50% loss · better* +0.10 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-T9"><path d="M6 367H694 M301 340v27" stroke="#dce5e9"/>
+<text x="14" y="359" font-size="14" font-weight="400">Fixed rate observer</text>
+<g transform="translate(269 354)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Fixed rate observer, main, exact readings vs Earlier probe bound · better* +8.150 s*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 354)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Fixed rate observer, change, shifted, exact · better* +7.197 s*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 354)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="white"><title>Fixed rate observer, change, shifted, 1 mK · same result 0 s*</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+</g>
+<rect x="6" y="368" width="688" height="26" fill="#e4eff2"/>
+<text x="13" y="386" font-size="14" font-weight="700">Electron microscope geometry</text>
+<g id="method-G1"><path d="M6 421H694 M301 394v27" stroke="#dce5e9"/>
+<text x="14" y="413" font-size="14" font-weight="400">Spot width correction</text>
+<g transform="translate(269 408)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Spot width correction, main, full optics vs Displacement regression · gain +0.1341 mm [0.0790, 0.1961]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 408)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Spot width correction, repeat, 32 unmasked · gain +0.0970 mm [0.0149, 0.1784]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 408)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Spot width correction, repeat, 16 unmasked · gain +0.1134 mm [0.0279, 0.2110]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 408)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Spot width correction, change, 16 masked · no clear difference +0.0647 mm [−0.0604, 0.1693]</title><circle r="5.7"/></g>
+</g>
+<g id="method-G2"><path d="M6 449H694 M301 422v27" stroke="#dce5e9"/>
+<text x="14" y="441" font-size="14" font-weight="400">Extra gun current term</text>
+<g transform="translate(269 436)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Extra gun current term, main, full optics vs Width fit without term · no clear difference +0.0037 mm [−0.0152, 0.0208]</title><circle r="5.7"/></g>
+<g transform="translate(332 436)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Extra gun current term, repeat, 32 unmasked · no clear difference +0.0097 mm [−0.0056, 0.0253]</title><circle r="5.7"/></g>
+</g>
+<g id="method-G3"><path d="M6 477H694 M301 450v27" stroke="#dce5e9"/>
+<text x="14" y="469" font-size="14" font-weight="400">Neural geometry fit</text>
+<g transform="translate(269 464)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Neural geometry fit, main, nominal optics vs Ridge on 256 examples · no clear difference −0.0058 mm [−0.0555, 0.0079]</title><circle r="5.7"/></g>
+<g transform="translate(332 464)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Neural geometry fit, change, disturbed vs prior center · loss −0.1209 mm [−0.2049, −0.0561]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-G4"><path d="M6 505H694 M301 478v27" stroke="#dce5e9"/>
+<text x="14" y="497" font-size="14" font-weight="400">Joint Gaussian process</text>
+<g transform="translate(269 492)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Joint Gaussian process, main, cross-fit vs Two-feature regression · worse* −0.0059 mm*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-G5"><path d="M6 533H694 M301 506v27" stroke="#dce5e9"/>
+<text x="14" y="525" font-size="14" font-weight="400">Per-view offset</text>
+<g transform="translate(269 520)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Per-view offset, main, full optics vs Uncorrected physical fit · better* +0.3713 mm*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 520)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Per-view offset, repeat, 32 unmasked · better* +0.7023 mm*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 520)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Per-view offset, repeat, 16 unmasked · better* +0.7170 mm*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 520)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Per-view offset, change, 16 masked · better* +0.4167 mm*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<rect x="6" y="534" width="688" height="26" fill="#e4eff2"/>
+<text x="13" y="552" font-size="14" font-weight="700">Electron holography</text>
+<g id="method-H1"><path d="M6 587H694 M301 560v27" stroke="#dce5e9"/>
+<text x="14" y="579" font-size="14" font-weight="400">Boosted stop forecast</text>
+<g transform="translate(269 574)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Boosted stop forecast, main, eight conditions vs Power projection · gain +2.14% [1.51, 2.75]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, change, late brightening · worse* −20.61%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(357 574)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Boosted stop forecast, repeat, recovery test original mix · gain +1.58% [1.13, 2.01]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Boosted stop forecast, change, recovery test step · loss −20.35% [−21.79, −18.95]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(407 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Boosted stop forecast, change, recovery test late rise · loss −19.79% [−21.25, −18.37]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(432 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Boosted stop forecast, change, recovery test smooth rise · loss −16.56% [−18.14, −15.03]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(457 574)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, repeat, intermediate test original mix · better* +1.27%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(482 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, change, intermediate test step · worse* −20.48%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(507 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, change, intermediate test late rise · worse* −20.60%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(532 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, change, intermediate test smooth rise · worse* −16.94%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(557 574)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, repeat, combined test original mix · better* +1.31%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(582 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, change, combined test step · worse* −22.27%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(607 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, change, combined test late rise · worse* −21.70%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(632 574)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, change, combined test smooth rise · worse* −15.55%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(657 574)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted stop forecast, change, stationary settings · better* +12.46%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-H2"><path d="M6 615H694 M301 588v27" stroke="#dce5e9"/>
+<text x="14" y="607" font-size="14" font-weight="400">Wave combination</text>
+<g transform="translate(269 602)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Wave combination, main, eight conditions vs Average phase maps · gain +2.71 pp [2.50, 2.93]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 602)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="white"><title>Wave combination, change, late brightening · same result 0 pp*</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+</g>
+<g id="method-H3"><path d="M6 643H694 M301 616v27" stroke="#dce5e9"/>
+<text x="14" y="635" font-size="14" font-weight="400">Adaptive map correction</text>
+<g transform="translate(269 630)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Adaptive map correction, main, initial mixture vs Linear correction · gain +8.38 pp [7.04, 9.79]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 630)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, change, reversing pulse · better* +5.00 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 630)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, repeat, repeat mixture · better* +8.54 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 630)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Adaptive map correction, repeat, display mixture · no clear difference +6.81 pp [−3.56, 17.07]</title><circle r="5.7"/></g>
+<g transform="translate(407 630)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Adaptive map correction, change, display starter · no clear difference +3.54 pp [−14.32, 21.25]</title><circle r="5.7"/></g>
+<g transform="translate(432 630)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, change, native motion · better* +15.00 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(457 630)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, change, shifted motion · better* +18.59 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(482 630)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, change, native pulse · worse* −15.94 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(507 630)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, change, shifted pulse · worse* −4.06 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(532 630)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, change, simple static · better* +0.31 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(557 630)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, change, varied static · worse* −0.94 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(582 630)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Adaptive map correction, change, shifted static · worse* −0.31 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-H4"><path d="M6 671H694 M301 644v27" stroke="#dce5e9"/>
+<text x="14" y="663" font-size="14" font-weight="400">Neural map weights</text>
+<g transform="translate(269 658)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Neural map weights, main, native motion vs timing profiles vs Best non-neural fit · loss −25.16 pp [−29.53, −21.09]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(332 658)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Neural map weights, change, shifted motion vs multiscale fit · loss −6.56 pp [−9.84, −3.75]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(357 658)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Neural map weights, change, native pulse vs pooling · worse* −5.62 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(382 658)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Neural map weights, change, shifted pulse vs pooling · worse* −0.94 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(407 658)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Neural map weights, change, simple static vs pooling · worse* −0.31 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(432 658)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="white"><title>Neural map weights, change, varied static vs pooling · same result 0 pp*</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+<g transform="translate(457 658)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Neural map weights, change, shifted static vs pooling · worse* −0.31 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-H5"><path d="M6 699H694 M301 672v27" stroke="#dce5e9"/>
+<text x="14" y="691" font-size="14" font-weight="400">Switch to weighting</text>
+<g transform="translate(269 686)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Switch to weighting, main, repeat mixture vs Always correct adaptively · loss −1.92 pp [−2.54, −1.29]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(332 686)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Switch to weighting, change, reversing pulse · loss −1.38 pp [−2.37, −0.50]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(357 686)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Switch to weighting, repeat, display mixture · no clear difference −1.46 pp [−11.78, 8.89]</title><circle r="5.7"/></g>
+<g transform="translate(382 686)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Switch to weighting, change, display starter · no clear difference +9.38 pp [−8.55, 26.89]</title><circle r="5.7"/></g>
+<g transform="translate(407 686)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Switch to weighting, change, native motion · worse* −0.16 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(432 686)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Switch to weighting, change, shifted motion · worse* −2.81 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(457 686)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Switch to weighting, change, native pulse · better* +1.25 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(482 686)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Switch to weighting, change, shifted pulse · better* +0.94 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(507 686)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Switch to weighting, change, simple static · better* +10.31 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(532 686)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Switch to weighting, change, varied static · better* +1.56 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(557 686)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Switch to weighting, change, shifted static · better* +0.94 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-H6"><path d="M6 727H694 M301 700v27" stroke="#dce5e9"/>
+<text x="14" y="719" font-size="14" font-weight="400">Timing profile search</text>
+<g transform="translate(269 714)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Timing profile search, main, native motion vs Free-amplitude fit · better* +3.59 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 714)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Timing profile search, change, shifted motion · better* +0.16 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 714)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Timing profile search, change, native pulse · worse* −54.38 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(382 714)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Timing profile search, change, shifted pulse · worse* −12.19 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(407 714)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Timing profile search, change, simple static · worse* −0.94 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(432 714)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Timing profile search, change, varied static · worse* −0.31 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(457 714)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Timing profile search, change, shifted static · worse* −0.31 pp*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-H7"><path d="M6 755H694 M301 728v27" stroke="#dce5e9"/>
+<text x="14" y="747" font-size="14" font-weight="400">Quadratic stop forecast</text>
+<g transform="translate(269 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, main, eight conditions vs Power projection · worse* −13.08%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(332 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, late brightening · worse* −39.03%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(357 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, repeat, recovery test original mix · worse* −14.04%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(382 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, recovery test step · worse* −39.47%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(407 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, recovery test late rise · worse* −36.97%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(432 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, recovery test smooth rise · worse* −27.05%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(457 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, repeat, intermediate test original mix · worse* −13.72%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(482 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, intermediate test step · worse* −36.59%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(507 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, intermediate test late rise · worse* −38.17%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(532 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, intermediate test smooth rise · worse* −26.96%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(557 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, repeat, combined test original mix · worse* −13.89%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(582 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, combined test step · worse* −40.25%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(607 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, combined test late rise · worse* −39.78%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(632 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, combined test smooth rise · worse* −26.64%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(657 742)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Quadratic stop forecast, change, stationary settings · worse* −5.59%*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-H8"><path d="M6 783H694 M301 756v27" stroke="#dce5e9"/>
+<text x="14" y="775" font-size="14" font-weight="400">Power projection</text>
+<g transform="translate(269 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, main, eight conditions vs Wait for threshold · better* +28.01%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, late brightening · better* +42.00%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, repeat, recovery test original mix · better* +28.37%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, recovery test step · better* +41.68%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(407 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, recovery test late rise · better* +41.43%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(432 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, recovery test smooth rise · better* +35.56%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(457 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, repeat, intermediate test original mix · better* +28.30%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(482 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, intermediate test step · better* +41.06%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(507 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, intermediate test late rise · better* +41.84%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(532 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, intermediate test smooth rise · better* +35.57%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(557 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, repeat, combined test original mix · better* +28.17%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(582 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, combined test step · better* +42.53%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(607 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, combined test late rise · better* +42.14%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(632 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, combined test smooth rise · better* +35.42%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(657 770)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Power projection, change, stationary settings · better* +42.86%*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<rect x="6" y="784" width="688" height="26" fill="#e4eff2"/>
+<text x="13" y="802" font-size="14" font-weight="700">Sparse STEM</text>
+<g id="method-S1"><path d="M6 837H694 M301 810v27" stroke="#dce5e9"/>
+<text x="14" y="829" font-size="14" font-weight="400">Local fill before detection</text>
+<g transform="translate(269 824)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Local fill before detection, main, 20% vs Direct network · no clear difference −0.34 pp [−0.73, 0.04]</title><circle r="5.7"/></g>
+<g transform="translate(332 824)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Local fill before detection, change, 10% · loss −4.51 pp [−5.67, −3.22]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(357 824)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Local fill before detection, change, 15% · loss −0.71 pp [−1.37, −0.11]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(382 824)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Local fill before detection, change, 17.5% · loss −1.91 pp [−2.46, −1.36]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(407 824)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Local fill before detection, change, 25% · no clear difference +0.02 pp [−0.28, 0.30]</title><circle r="5.7"/></g>
+<g transform="translate(432 824)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Local fill before detection, change, new camera 20% · no clear difference +2.71 pp [−0.88, 6.72]</title><circle r="5.7"/></g>
+<g transform="translate(457 824)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Local fill before detection, change, new camera 25% · gain +2.76 pp [0.34, 5.36]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-S2"><path d="M6 865H694 M301 838v27" stroke="#dce5e9"/>
+<text x="14" y="857" font-size="14" font-weight="400">Fourier fill before detection</text>
+<g transform="translate(269 852)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Fourier fill before detection, main, 20% vs Direct network · loss −0.68 pp [−1.18, −0.21]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(332 852)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Fourier fill before detection, change, 10% · loss −8.03 pp [−9.25, −6.84]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(357 852)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Fourier fill before detection, change, 15% · loss −4.51 pp [−5.35, −3.63]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(382 852)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Fourier fill before detection, change, 17.5% · loss −2.96 pp [−3.66, −2.31]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(407 852)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Fourier fill before detection, change, 25% · loss −1.44 pp [−2.07, −0.83]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-S3"><path d="M6 893H694 M301 866v27" stroke="#dce5e9"/>
+<text x="14" y="885" font-size="14" font-weight="400">Periodic lattice fill</text>
+<g transform="translate(269 880)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Periodic lattice fill, main, 20% vs Direct lattice reader · loss −12.14 pp [−14.10, −10.28]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(332 880)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Periodic lattice fill, change, confirmation 10% · loss −1.11 pp [−1.37, −0.85]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(357 880)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Periodic lattice fill, change, confirmation 15% · loss −4.22 pp [−4.44, −4.01]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(382 880)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Periodic lattice fill, change, confirmation 17.5% · loss −0.34 pp [−0.45, −0.23]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(407 880)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Periodic lattice fill, change, confirmation 20% · loss −0.44 pp [−0.52, −0.36]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(432 880)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Periodic lattice fill, change, confirmation 25% · gain +0.29 pp [0.24, 0.34]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(457 880)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Periodic lattice fill, change, 10% · no clear difference −0.15 pp [−0.50, 0.20]</title><circle r="5.7"/></g>
+<g transform="translate(482 880)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Periodic lattice fill, change, 15% · loss −7.06 pp [−8.97, −5.21]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(507 880)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Periodic lattice fill, change, 17.5% · loss −19.31 pp [−21.54, −17.23]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(532 880)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="#bb4817"><title>Periodic lattice fill, change, 25% · loss −8.67 pp [−10.16, −7.26]</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(557 880)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Periodic lattice fill, change, new camera 20% · gain +0.73 pp [0.54, 0.92]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-S4"><path d="M6 921H694 M301 894v27" stroke="#dce5e9"/>
+<text x="14" y="913" font-size="14" font-weight="400">Fill at supplied sites</text>
+<g transform="translate(269 908)" stroke="#6f7791" stroke-linejoin="round" stroke-width="2" fill="#6f7791"><title>Fill at supplied sites, main, new camera, local cutoff vs Direct site network · no clear difference +0.20 pp [−0.78, 1.27]</title><circle r="5.7"/></g>
+<g transform="translate(332 908)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Fill at supplied sites, change, original camera · better* +0.29 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-S5"><path d="M6 949H694 M301 922v27" stroke="#dce5e9"/>
+<text x="14" y="941" font-size="14" font-weight="400">Direct site network</text>
+<g transform="translate(269 936)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Direct site network, main, new camera, local cutoff vs Normalized intensity · better* +36.52 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 936)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Direct site network, change, original camera · better* +28.42 pp*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<rect x="6" y="950" width="688" height="26" fill="#e4eff2"/>
+<text x="13" y="968" font-size="14" font-weight="700">Missing image rows</text>
+<g id="method-R1"><path d="M6 1003H694 M301 976v27" stroke="#dce5e9"/>
+<text x="14" y="995" font-size="14" font-weight="400">Boosted row prediction</text>
+<g transform="translate(269 990)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted row prediction, main, ten-row gaps vs Shape-preserving cubic · better* +0.822 dB*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 990)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted row prediction, change, random gaps · better* +0.561 dB*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 990)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted row prediction, change, regular mask A · better* +0.359 dB*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(382 990)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Boosted row prediction, change, regular mask B · better* +0.294 dB*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<g id="method-R2"><path d="M6 1031H694 M301 1004v27" stroke="#dce5e9"/>
+<text x="14" y="1023" font-size="14" font-weight="400">Shape-preserving cubic</text>
+<g transform="translate(269 1018)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Shape-preserving cubic, main, ten-row gaps vs Linear interpolation · better* +0.129 dB*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 1018)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Shape-preserving cubic, change, random gaps · better* +0.152 dB*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(357 1018)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Shape-preserving cubic, change, regular mask A · worse* −0.008 dB*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+<g transform="translate(382 1018)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Shape-preserving cubic, change, regular mask B · better* +0.578 dB*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+</g>
+<rect x="6" y="1032" width="688" height="26" fill="#e4eff2"/>
+<text x="13" y="1050" font-size="14" font-weight="700">Tip wear</text>
+<g id="method-P1"><path d="M6 1085H694 M301 1058v27" stroke="#dce5e9"/>
+<text x="14" y="1077" font-size="14" font-weight="400">Frequency classifier</text>
+<g transform="translate(269 1072)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="#007365"><title>Frequency classifier, main, 5 nm vs Short-lag ratio · gain +92.9 rows [61.5, 125.2]</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 1072)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Frequency classifier, change, 1 nm, longer-lag ratio · worse* −86.4 rows*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<g id="method-P2"><path d="M6 1113H694 M301 1086v27" stroke="#dce5e9"/>
+<text x="14" y="1105" font-size="14" font-weight="400">Frequency plus geometry</text>
+<g transform="translate(269 1100)" stroke="#007365" stroke-linejoin="round" stroke-width="2" fill="white"><title>Frequency plus geometry, main, 5 nm vs Short-lag ratio · better* +130.5 rows*</title><path d="M0 -7 L7 6 H-7 Z"/></g>
+<g transform="translate(332 1100)" stroke="#bb4817" stroke-linejoin="round" stroke-width="2" fill="white"><title>Frequency plus geometry, change, 1 nm, longer-lag ratio · worse* −86.4 rows*</title><path d="M0 7 L7 -6 H-7 Z"/></g>
+</g>
+<rect x="6" y="1114" width="688" height="26" fill="#e4eff2"/>
+<text x="13" y="1132" font-size="14" font-weight="700">Lithography</text>
+<g id="method-L1"><path d="M6 1167H694 M301 1140v27" stroke="#dce5e9"/>
+<text x="14" y="1159" font-size="14" font-weight="400">Spill penalty</text>
+<g transform="translate(269 1154)" stroke="#255995" stroke-linejoin="round" stroke-width="2" fill="#255995"><title>Spill penalty, main, all requests vs Target-only exclusion · same result 0 pp [0, 0]</title><rect x="-5.5" y="-5.5" width="11" height="11"/></g>
+</g>
+</g></svg>
