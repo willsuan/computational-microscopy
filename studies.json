@@ -19,14 +19,14 @@
         {"name": "saved_high", "value": 12.953, "unit": "s", "source": "cooling/study/comparison.csv", "calculation": "Read paired 95% lo95 and hi95 for observer versus four (high endpoint)."},
         {"name": "tolerance", "value": 1, "unit": "nm", "source": "cooling/audit/RESULTS.md", "calculation": "Use the allowed maximum paired XYZ discrepancy at matched exposures."},
         {"name": "readout_error", "value": 1, "unit": "mK", "source": "ANALYSIS.md", "calculation": "Use the varying error amplitude in the Sensor precision comparison."},
-        {"name": "histories", "value": 512, "unit": "histories", "source": "heating/study/regular3/comparisons.csv", "calculation": "Sum earlier, ties and later for control versus before."},
-        {"name": "allowance", "value": 3, "unit": "mK", "source": "heating/audit/RESULTS.md", "calculation": "Use the regular 3 mK panel."},
-        {"name": "history_gain", "value": 5.928, "unit": "s", "source": "heating/study/regular3/comparisons.csv", "calculation": "Read mean wait_saved for control versus before."},
-        {"name": "history_gain_low", "value": 5.699, "unit": "s", "source": "heating/study/regular3/comparisons.csv", "calculation": "Read paired 95% lo and hi for control versus before (low endpoint)."},
-        {"name": "history_gain_high", "value": 6.168, "unit": "s", "source": "heating/study/regular3/comparisons.csv", "calculation": "Read paired 95% lo and hi for control versus before (high endpoint)."},
-        {"name": "joint_gain", "value": 0.002, "unit": "s", "source": "heating/study/regular3/comparisons.csv", "calculation": "Read mean wait_saved for complete versus control."},
-        {"name": "joint_gain_low", "value": 0, "unit": "s", "source": "heating/study/regular3/comparisons.csv", "calculation": "Read paired 95% lo and hi for complete versus control (low endpoint)."},
-        {"name": "joint_gain_high", "value": 0.006, "unit": "s", "source": "heating/study/regular3/comparisons.csv", "calculation": "Read paired 95% lo and hi for complete versus control (high endpoint)."}
+        {"name": "histories", "value": 512, "unit": "histories", "source": "heating/study/regular1/comparisons.csv", "calculation": "Sum earlier, ties and later for control versus before."},
+        {"name": "allowance", "value": 1, "unit": "mK", "source": "heating/audit/RESULTS.md", "calculation": "Use the regular 1 mK primary panel."},
+        {"name": "history_gain", "value": 4.141, "unit": "s", "source": "heating/study/regular1/comparisons.csv", "calculation": "Read mean wait_saved for control versus before."},
+        {"name": "history_gain_low", "value": 3.963, "unit": "s", "source": "heating/study/regular1/comparisons.csv", "calculation": "Read paired 95% lo and hi for control versus before (low endpoint)."},
+        {"name": "history_gain_high", "value": 4.311, "unit": "s", "source": "heating/study/regular1/comparisons.csv", "calculation": "Read paired 95% lo and hi for control versus before (high endpoint)."},
+        {"name": "joint_gain", "value": 0.004, "unit": "s", "source": "heating/study/regular1/comparisons.csv", "calculation": "Read mean wait_saved for complete versus control."},
+        {"name": "joint_gain_low", "value": 0, "unit": "s", "source": "heating/study/regular1/comparisons.csv", "calculation": "Read paired 95% lo and hi for complete versus control (low endpoint)."},
+        {"name": "joint_gain_high", "value": 0.01, "unit": "s", "source": "heating/study/regular1/comparisons.csv", "calculation": "Read paired 95% lo and hi for complete versus control (high endpoint)."}
       ]
     },
     {
@@ -96,7 +96,7 @@
       "status": "released",
       "data_kind": "simulated",
       "repo_url": "https://github.com/willsuan/adaptive-electron-holography",
-      "commit": "d66d509a3b7e538dfc07471bf085b07f3ddec048",
+      "commit": "3a121a123dfef3793d33b8893d96969b5adfee59",
       "check_command": "python3 -IBS check_acquisition.py",
       "overview_order": ["attempts", "projection", "projection_low", "projection_high", "quadratic", "quadratic_low", "quadratic_high", "declined"],
       "headlines": [
@@ -118,7 +118,7 @@
       "status": "released",
       "data_kind": "simulated",
       "repo_url": "https://github.com/willsuan/sparse-stem-defect-detection",
-      "commit": "83318d0c51b9ec4af75366eca4901c5300e41b8c",
+      "commit": "ae120cf652b3439a88dadb67e999d080c542c8cd",
       "check_command": "python3 -IBS check_results.py",
       "overview_order": ["sample", "direct_time", "local_marked_time", "f1", "f1_low", "f1_high", "marked_error", "direct_error"],
       "headlines": [

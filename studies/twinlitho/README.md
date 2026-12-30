@@ -27,7 +27,7 @@ A plan could pass in some state yet fail in the single state drawn for its reque
 
 ## What failed
 
-The target-only rule tied the joint screen. The current-plan forecast avoided more wasted charge but rejected some plans that could pass. The initial calibration campaign cost more than the joint screen saved on this batch. The paired interval reselects the best eligible rival in each resample and conditions on one calibration. Registration errors, other motions and different dose constraints fall outside the exclusion argument. A prospective refusal alone cannot establish impossibility.
+The target-only rule tied the joint screen. The current-plan forecast avoided more wasted charge but rejected some plans that could pass. The initial calibration campaign cost more than the joint screen saved on this batch. Without its calibration allowance, the joint screen needed no such campaign. It deferred 912 requests, ruled out 851 and saved 23.29% of gross waste with all 462 successes kept, but left 61 deferrals unresolved instead of 3. The paired interval reselects the best eligible rival in each resample and conditions on one calibration. Registration errors, other motions and different dose constraints fall outside the exclusion argument. A prospective refusal alone cannot establish impossibility.
 
 ## What would change the conclusion?
 

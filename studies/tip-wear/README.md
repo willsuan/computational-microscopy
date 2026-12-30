@@ -4,7 +4,7 @@ A frequency classifier caught more gradual damage overall. The choice depends on
 
 ## How the comparison worked
 
-The simulation varied tip condition and surface texture at pixel sizes of one and five nanometers. The tables show the coarser setting. A logistic model used changes in spatial frequencies along the scan. The strongest eligible simple control for gradual wear compared contrasts at lags of one and two pixels. Both rules used the incoming scan without a second pass. Each had to clear a 5% false-stop risk limit in both clean populations.
+The simulation varied tip condition and surface texture at pixel sizes of one and five nanometers. The tables show the coarser setting. A logistic model used changes in spatial frequencies along the scan. The strongest eligible simple control for gradual wear compared contrasts at lags of one and two pixels. Both rules used the incoming scan without a second pass. To qualify, a rule needed a one-sided upper confidence limit on false stops, adjusted for the number of rules tested, of at most 5% in each clean population.
 
 | Simulated outcome | Frequency classifier | Simple ratio |
 |---|---:|---:|
@@ -25,7 +25,7 @@ A valid alert comes at or after damage starts. The score counts rows until the a
 
 ## What failed
 
-The planned classifier combined frequency and geometry. It failed the clean-scan criterion at both pixel sizes. The frequency-only result came from a comparison after the outcomes were known. It reduced misses on stationary fibers but gave no prompt gradual warnings. The intervals describe those simulated fields and the selection of controls. They cannot establish performance on new material.
+The planned classifier combined frequency and geometry. Its limits were 8.21% at 5 nm and 6.32% at 1 nm, so it failed the clean-scan criterion at both pixel sizes. At 1 nm per pixel the frequency classifier also failed that criterion and caught 1/144 gradual events. A ratio at lags of four and eight pixels passed and caught 58/144. The frequency-only result came from a comparison after the outcomes were known. It reduced misses on stationary fibers but gave no prompt gradual warnings. The intervals describe those simulated fields and the selection of controls. They cannot establish performance on new material.
 
 ## What would change the conclusion?
 

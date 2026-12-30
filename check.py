@@ -132,10 +132,10 @@ def row_gaps(data):
     return result
 
 
-def binomial_limit(count, total, *, upper):
-    """Invert the exact binomial tail for a one-sided 95% limit."""
-    # Lower limit solves P(X < count) = .95, upper solves P(X <= count) = .05.
-    last, target = (count, 0.05) if upper else (count - 1, 0.95)
+def binomial_limit(count, total, *, upper, tail=0.05):
+    """Invert the exact binomial tail for a one-sided limit, 95% by default."""
+    # Lower limit solves P(X < count) = 1 - tail, upper solves P(X <= count) = tail.
+    last, target = (count, tail) if upper else (count - 1, 1 - tail)
     log_choose = [math.log(math.comb(total, i)) for i in range(last + 1)]
     left, right = 0.0, 1.0
     for _ in range(50):
@@ -201,6 +201,37 @@ def twinlitho(data):
     return result
 
 
+def tip_wear_notes(data):
+    lines = rows(data / "passive-lines.csv")
+
+    def limit(method, pitch):
+        # Exact one-sided limit, adjusted for two populations and every planned rule.
+        # The study plan fixed 98 and 159 rules. The table omits a few of its controls.
+        rules = {"1": 98, "5": 159}[pitch]
+        fields = [one(lines, method=method, pitch_nm=pitch, damage="gradual", domain=d)
+                  for d in ("stationary", "change")]
+        return max(binomial_limit(int(r["clean_stops"]), int(r["clean_n"]), upper=True,
+                                  tail=0.05 / (2 * rules)) for r in fields)
+
+    def caught(method):
+        row = one(lines, method=method, pitch_nm="1", damage="gradual", domain="pooled")
+        return f"{row['valid']}/{row['n']}"
+
+    require(limit("new_logfreq", "1") > 5 >= limit("new_freq48_level", "1"), "1 nm clean-scan criterion")
+    return [f"Its limits were {limit('new_joint', '5')}% at 5 nm and {limit('new_joint', '1')}% at 1 nm",
+            f"failed that criterion and caught {caught('new_logfreq')} gradual events",
+            f"passed and caught {caught('new_freq48_level')}."]
+
+
+def twinlitho_notes(data):
+    summary = rows(data / "summary.csv")
+    raw, joint = one(summary, method="uncalibrated"), one(summary, method="joint")
+    return [f"deferred {raw['declines']} requests, ruled out {raw['certified_all_states']} and saved "
+            f"{100 * float(raw['avoidance']):.2f}% of gross waste with all {raw['realized_retained']} "
+            f"successes kept, but left {raw['unresolved']} deferrals unresolved instead of {joint['unresolved']}."]
+
+
+NOTES = {"tip-wear": tip_wear_notes, "twinlitho": twinlitho_notes}
 PACKS = {"tip-wear": tip_wear, "row-gaps": row_gaps, "twinlitho": twinlitho}
 
 
@@ -239,7 +270,10 @@ def check_study(study, overview, files):
             require(values[key] == value, f"studies.json: {key} says {values[key]}, computed {value}")
         link = f"studies/{name}/README.md"
         # Read the result cells in table order. The left column labels the outcome.
-        lines = (ROOT / link).read_text(encoding="utf-8").splitlines()
+        text = (ROOT / link).read_text(encoding="utf-8")
+        for note in NOTES.get(name, lambda data: [])(folder / "data"):
+            require(note in text, f"{link}: expected the sentence: {note}")
+        lines = text.splitlines()
         cells = " ".join(" ".join(line.split("|")[2:-1]) for line in lines if line.startswith("|"))
         check_numbers(link, cells, study["results_order"], values)
         require(set(study["results_order"]) == actual.keys(), f"{link}: incomplete results")

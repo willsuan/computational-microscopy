@@ -65,6 +65,13 @@ class CheckTests(unittest.TestCase):
         self.replace("studies/row-gaps/README.md", "112/112", "108/112")
         self.assertIn("studies/row-gaps/README.md: wins printed 108", self.run_check())
 
+    def test_changed_prose_result(self):
+        self.replace("studies/tip-wear/README.md", "caught 58/144", "caught 38/144")
+        self.replace("studies/twinlitho/README.md", "23.29%", "32.29%")
+        output = self.run_check()
+        self.assertIn("passed and caught 58/144.", output)
+        self.assertIn("saved 23.29% of gross waste", output)
+
     def test_wrong_pin(self):
         studies = json.loads((self.root / "studies.json").read_text())["studies"]
         # Detached test HEADs supply revision IDs without creating commits or running a release.
