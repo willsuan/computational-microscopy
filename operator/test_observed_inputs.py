@@ -1,8 +1,12 @@
-"""Synthetic CSV and refusal checks. No cooling solver or trial is imported."""
+"""Synthetic CSV checks and regression tests for the cooling reader."""
+from concurrent.futures import ThreadPoolExecutor
+import json
+import subprocess
 import sys
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -84,6 +88,62 @@ class InputTests(unittest.TestCase):
 
     def tearDown(self):
         self.assertFalse(set(sys.modules).intersection({"guard16","rescan15","physics","trial"}))
+
+
+class OperatorTests(unittest.TestCase):
+    def test_probe_conflicts(self):
+        header, *rows = (observed.EXAMPLE/"corners_A.csv").read_text().splitlines()
+        cases = [(site, 0) for site in observed.SITES]
+        cases += [(mode, wait) for mode in ("all", "scaled") for wait in (0, 300)]
+
+        def run(case):
+            name, wait = case
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder)/"readings.csv"
+                with path.open("w") as f:
+                    print(header, file=f)
+                    for row in rows[:wait+1]:
+                        tick, stage, *values = row.split(",")
+                        for j, site in enumerate(observed.SITES):
+                            if name in (site, "all"):
+                                values[j] = "0"
+                            elif name == "scaled":
+                                values[j] = str(float(values[j])/1000)
+                        print(tick, stage, *values, sep=",", file=f)
+                p = subprocess.run([sys.executable, "-IB", HERE/"observed.py", "--json",
+                                    "--heater", observed.EXAMPLE/"heater_A.csv", "--temperatures", path,
+                                    "--error-mK", "1", "--confirm-calibration", "--confirm-frame",
+                                    "--confirm-history", "--through-s", str(wait)], capture_output=True, text=True)
+                return p.returncode, json.loads(p.stdout)
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for (name, wait), (code, result) in zip(cases, pool.map(run, cases)):
+                with self.subTest(probe=name, wait=wait):
+                    self.assertEqual((code, result["status"], result["action_flag"]), (3, "WITHHOLD", False))
+                    self.assertEqual(result["first_conflict_wait_s"], 0)
+                    self.assertIsNone(result["latest"]["observer16_nm"])
+
+    def test_example_and_failed_screen(self):
+        import observed18
+        observed._setup.cache_clear()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"readings.csv"
+            path.write_bytes((observed.EXAMPLE/"corners_A.csv").read_bytes().replace(b"256,0,", b"256,0.0,"))
+            options = dict(error_mK=1, confirm_calibration=True, confirm_frame=True,
+                           confirm_history=True, through_s=300)
+            with patch.object(observed18, "_setup", side_effect=RuntimeError("unavailable")):
+                failed, rows = observed.assess(observed.EXAMPLE/"heater_A.csv", path, **options)
+                self.assertEqual((failed["status"], failed["action_flag"]), ("WITHHOLD", False))
+                self.assertFalse(rows)
+            valid, rows = observed.assess(observed.EXAMPLE/"heater_A.csv", path, **options)
+            self.assertEqual(valid["status"], "MODEL_SUPPORTS_REPEAT")
+            self.assertEqual([r["action_flag"] for r in rows], [t >= 289 for t in range(301)])
+        result, rows = observed.assess(None, None, example=True, through_s=300)
+        self.assertEqual(result["status"], "EXAMPLE_ONLY")
+        self.assertEqual(result["first_met_wait_s"]["observer16_nm"], 289)
+        self.assertEqual(len(rows), 301)
+        self.assertTrue(all(not r["action_flag"] and not r["conflict"] for r in rows))
+        self.assertEqual([r["observer16_nm"] <= 1. for r in rows], [t >= 289 for t in range(301)])
 
 
 if __name__ == "__main__":

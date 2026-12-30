@@ -1,8 +1,10 @@
 # Is it time to repeat the heated AFM scan?
 
+**Use [`full_history.py`](FULL-HISTORY.md) when you have the complete four-probe record.** `run_full.py` withholds a reset if any reading plus its allowance falls below the minimum filtered response for that probe and heater program. For cooling records, [`observed.py`](OBSERVED.md) also withholds on an 18N conflict or a failed check. Both readers can miss a dead or mis-scaled probe when its readings still fit the checks, especially after long cooling or with a large allowance.
+
 Use the operator launcher for two related questions. The original [forward model](../background/twin/README.md) predicts a cold scan of a hypothetical mount under your heater program. The **reset check** uses one to four independently recorded, compatible thermometer channels to bound how far a repeat could differ from its cold start.
 
-**If the apparatus calibration is unknown, withhold the recommendation.** The launcher enforces this unless you explicitly confirm the assumptions below. Neither the virtual thermometer traces nor the example CSV can authorize restarting an instrument.
+**If the apparatus calibration is unknown, withhold the recommendation.** The launcher enforces this unless you explicitly confirm the assumptions below. Neither the virtual thermometer traces nor the example CSV can authorize restarting an instrument. The launcher recognizes only the unmodified example file, so never submit synthetic values as recorded data.
 
 ## Generate the example report
 
@@ -56,7 +58,7 @@ The available choices refer to the [40-node apparatus](../background/twin/replay
 | `--model nominal` | The specified 4 × 9 assembly, heat capacities, thermal links, stage coupling, mechanical map, corner placement and sensor response apply as written. |
 | `--model box5` | The same thermal network, corner placement and filters apply. Each signed coefficient in the six mechanical loads and each driven site's effective stage input may vary independently by ±5%. A **single common** thermal-rate multiplier lies in [0.95, 1.05]. Read the [exact calibration box](../cycles/ROBUST.md). |
 
-The box does not cover arbitrary ±5% changes to individual links, local heat capacities, contact losses, sensor locations or lag. Independent 5% changes to the common capacities and common conductances can also exceed its rate range. If neither class is supported, leave the confirmation flag off.
+The heater check requires the **absolute** source scale to stay within the selected calibration. The probe ratios in [the earlier proof](../cycles/ROBUST.md) allow an unknown common input gain, but the heater check cannot. The box does not cover arbitrary ±5% changes to individual links, local heat capacities, contact losses, sensor locations or lag. Independent 5% changes to the common capacities and common conductances can also exceed its rate range. If neither class is supported, leave the confirmation flag off.
 
 **Adding `--confirm-calibration` declares all of the following.**
 
@@ -78,6 +80,10 @@ The default tolerance is 1 nm. There is no assumed error allowance for real meas
 ## Read the decision
 
 The target is the maximum additional Euclidean XYZ displacement at matched raster exposures relative to the same scan from cold. A height-error limit, absolute thermal equilibrium and equipment safety are separate questions.
+
+The reader checks each supplied tick before it combines probes. It carries each 1 Hz filter from equilibrium through the entire command, even if the CSV starts late. The nominal check uses the fixed response. For `box5`, increasing any source can only raise the filtered response, so the reader sets all sources to 95%. It takes the lowest response across the 21 clock settings and subtracts the [18N interpolation and numerical allowances](../noise/kernel18.md) to cover the intervals between them. This one-sided check cannot detect readings that are too high or verify that one set of parameters explains every reading.
+
+At 515 s the example NE reading plus 3 mK gives 19 mK. The `box5` lower bound is 18.445 mK. The nominal response is 21.956 mK, so `--example --model nominal` reports a conflict and shows the arithmetic for illustration only.
 
 For each probe, the reader adds the error allowance to the measured rise and multiplies by its model-specific gain. For example, at a 1 nm tolerance the NE upper reading can be about 20.25 mK in the nominal model or 18.23 mK in the specified box. A 16 mK rise with a 3 mK allowance therefore gives different direct decisions. Select the model on physical evidence.
 
@@ -102,4 +108,4 @@ python3 -IB operator/run_full.py marker recorded-marker.npz
 python3 -IB operator/test_inputs.py
 ~~~
 
-The marker task uses different geometry, samples and timing. It does not accept the reset CSV or establish a reset. The last command runs only synthetic input and refusal checks. See [the independent heat-history comparison](../cycles/HEATER_REVIEW.md) for the supported evidence and limits.
+The marker task uses different geometry, samples and timing. It does not accept the reset CSV or establish a reset. The last command tests input handling and both numerical reset models. See [the independent heat-history comparison](../cycles/HEATER_REVIEW.md) for the supported evidence and limits.

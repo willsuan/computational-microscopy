@@ -1,5 +1,7 @@
 # When do four corner probes support one repeat?
 
+**Use [`full_history.py`](FULL-HISTORY.md) when you have the complete four-probe record.** For cooling records, `observed.py` withholds a repeat if [18N](OBSERVED18.md) flags any tick in the same prefix or the check fails. [`run_full.py`](README.md) withholds when any reading plus its allowance falls below the probe’s lower response bound. Neither check can identify every dead or mis-scaled probe. A large allowance or a small remaining temperature rise can hide a fault.
+
 Run this offline check **after the stage has returned to its ambient command**. It compares the next 128 × 128 scan with an otherwise identical cold start. The target is the maximum additional Euclidean XYZ displacement at their matched exposures. A 1 nm target applies to this frame and these exposures. A height-error criterion, actual thermal equilibrium and hardware safety are separate questions.
 
 The [earlier operator launcher](README.md) still handles nominal or bounded calibration with one to four probes. This 16C reader needs the **entire four-probe cooling prefix**, including the first release at the final heater knot. It uses a tighter physical observer and reports the earlier controls alongside it. It never starts a scan.
@@ -87,7 +89,7 @@ print(record.readings.shape, record.end_s, record.through_s)
 
 The resulting read-only arrays are `knots` (seconds and K), `readings` (W+1 by 4 cold-subtracted K) and `baseline` (zero, since subtraction has already happened). `error_K` is converted once from mK. `observed.assess(...)` supplies the gate, decision dictionary and per-tick history. Array preparation by itself establishes no physical compatibility.
 
-The [input tests](test_observed_inputs.py) cover malformed future lines, omitted or reordered data, cold subtraction, wrong units and missing confirmations without invoking a numerical solver. Run `python3 -IB operator/test_observed_inputs.py`.
+The [input tests](test_observed_inputs.py) cover malformed future lines, omitted or reordered data, cold subtraction, wrong units and missing confirmations. They also run the numerical reader on the example and check that probe faults and a failed 18N check block the repeat. Run `python3 -IB operator/test_observed_inputs.py`.
 
 ### Provenance
 

@@ -2,9 +2,9 @@
 
 ## Author’s acknowledgment
 
-William Suan led planning and developed the theory starting Tuesday, December 15. Claude Opus 5.5 and Fable 5.2 wrote nearly all project code, assisted with calculations, and ran experiments. Claude also contributed substantially to video production, repository preparation, and writing.
+William Suan directed the project, set the research questions and priorities, and developed the theoretical results. Claude Code and OpenAI Codex agents wrote nearly all project-specific code, assisted with mathematical calculations and ran computational experiments. Codex also contributed to method design, selection of controls, interpretation, verification, documentation and figures. Claude also contributed to video production, repository preparation and writing.
 
-**Separate contribution and development-history acknowledgment pending author review.** This release contains substantial Codex work on the thermal analysis, computational experiments, software, verification and preparation of the materials. The author’s paragraph above is not a complete statement of provenance.
+The thermal model adapts the project's own earlier thermal work; its source record is in [source-history.txt](background/twin/replay/software/source-history.txt).
 
 ## Equipment and external material
 

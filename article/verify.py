@@ -10,7 +10,7 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parent
 FIG = ROOT / "figures"
-ACK = "3365370c1d64b43919b14ae29224594e7cd1e2e341487153325ca5287e3ab584"
+ACK = "f1635c43e93a3c1228eb0db9c260c5d9d9ad31c74f29ce81f71259fa6849b58c"
 NOISE = "c1fca621715eaf16a1981bcb01f0f66de287d04300b4775259c3943f1973ceeb"
 COOL = "46c6dd515b96ab3119fbc53d6671cd2cd7c647f8c7162565c66537ab998bc257"
 
@@ -33,6 +33,8 @@ def document():
     tex = (ROOT / "main.tex").read_text()
     statement = tex.split("\\textbf{Author's acknowledgment.} ")[1].split("\\par}")[0]
     assert sha256(statement.encode()).hexdigest() == ACK
+    for name in ("CREDITS.md", "README.md"):
+        assert (ROOT.parent / name).read_text().splitlines().count(statement) == 1
     assert sum(p.read_text().count(statement) for p in ROOT.glob("*.tex")) == 1
     assert printed.count(statement) == 1
     assert "Janik Schaude and Tino Hausotte" in printed

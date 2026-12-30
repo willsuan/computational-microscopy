@@ -2,7 +2,7 @@
 
 **Four thermometer histories identified the same restart second as an evaluator that knew the entire thermal state.** In 4,096 fresh simulations, our rule waited 290.925 seconds on average, saving **12.85 seconds** over our earlier four-probe bound. Both protected the same 1 nm position tolerance. The comparison assumes exact cold-referenced readings and a defined range of calibration errors.
 
-[Download the offline experiment](https://github.com/willsuan/afm-thermal-drift/archive/refs/heads/main.zip) · [Use your data](operator/index.html) · [Two-page paper](article/Thermal-Drift-paper.pdf) · [Reproduce the result](cooling/DEMO.md) · [All comparisons](ANALYSIS.md) · [Optional technical supplement](supplement/supplement.pdf)
+[Download the offline experiment](https://github.com/willsuan/afm-thermal-drift/archive/refs/heads/main.zip) · [Watch the film](https://youtu.be/KsCJM6JyAuY) · [Use your data](operator/index.html) · [Two-page paper](article/Thermal-Drift-paper.pdf) · [Reproduce the result](cooling/DEMO.md) · [All comparisons](ANALYSIS.md) · [Optional technical supplement](supplement/supplement.pdf)
 
 ![Illustration of the simulated AFM and the restart comparison](figures/00-hero.png)
 
@@ -78,4 +78,10 @@ Use the operator guide to supply a heater programme or a custom surface. For the
 | Manuscript sources | [LaTeX](article/main.tex) · [Optional supplement](supplement/supplement.tex) |
 | Software and model checks | [Reproduction guide](REPRODUCE.md) · [Historical records](ARCHIVE.md) |
 
-Research software for [Microscopy Hackathon 3, Challenge 2.10](https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/2.%20Physics%20Discovery/2.10%20When%20Heat%20Bends%20the%20Image%3A%20A%20digital%20twin%20of%20thermal%20drift%20in%20atomic%20force%20microscopy). [Contributions and pending author acknowledgment](CREDITS.md) · [Data and software notices](THIRD-PARTY-NOTICES.md) · [Related work](cycles/PRECEDENTS.md)
+## Credits
+
+William Suan directed the project, set the research questions and priorities, and developed the theoretical results. Claude Code and OpenAI Codex agents wrote nearly all project-specific code, assisted with mathematical calculations and ran computational experiments. Codex also contributed to method design, selection of controls, interpretation, verification, documentation and figures. Claude also contributed to video production, repository preparation and writing.
+
+The owner has not yet granted a license for the project's own code, and third-party components keep their own terms.
+
+Research software for [Microscopy Hackathon 3, Challenge 2.10](https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/2.%20Physics%20Discovery/2.10%20When%20Heat%20Bends%20the%20Image%3A%20A%20digital%20twin%20of%20thermal%20drift%20in%20atomic%20force%20microscopy). [Contributions](CREDITS.md) · [Data and software notices](THIRD-PARTY-NOTICES.md) · [Related work](cycles/PRECEDENTS.md)

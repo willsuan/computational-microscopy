@@ -65,7 +65,51 @@ def _geometry(twin, heater, check_only):
     first = float(times.min())
     require(times.shape == (128, 128) and abs(first-96.0041015625) < 1.e-10,
             "The staged raster does not match the supported 128 by 128 timing")
-    return end, first, twin.digest(data)
+    return program, first, twin.digest(data)
+
+
+def _response_conflict(twin, robust, model, program, series, error):
+    """Check every measured upper rise against the carried 1 Hz response."""
+    import numpy as np
+    kernel = _module("_afm_kernel18", ROOT/"noise"/"kernel18.py")
+    net = twin.apparatus()
+    rates, modes, _ = twin.modes(net)
+    require(tuple(twin.CORNERS) == forms.SITES and tuple(twin.LAG) == kernel._LAGS,
+            "Unexpected probe order or lag")
+    # Both classes contain the nominal response. After w ambient seconds
+    # its C-norm decays by exp(-rates[0]*w). Sum the lagged geometric tail
+    # to stop only where even this upper estimate is below the numerical pad.
+    ratio = math.exp(rates[0]-1/max(twin.LAG))
+    scale = 1 + math.sqrt(net.C.sum()/net.C.min())/(1-ratio)
+    tail = math.ceil(math.log(30*scale/kernel._K_PAD)/rates[0])
+    ticks = np.asarray(series.times)
+    ticks = ticks[ticks <= int(program[-1, 0])+tail]
+    if not len(ticks):
+        return None
+    D, A = robust.six_loads(net)
+    setup = kernel.prepare(dict(n=net, r=rates, U=modes, D=D, A=A, ids=list(twin.CORNERS.values())),
+                           max_programme_s=int(ticks[-1]))
+    # Sum the same lagged ramps as 18N, including any heating rows and
+    # the unobserved filter history before a late first measurement.
+    times, levels = program.T
+    slopes = np.diff(levels)/np.diff(times)
+    response = np.zeros((len(ticks), len(setup.gamma), 4))
+    for knot, jump in zip(times, np.diff(slopes, prepend=0., append=0.), strict=True):
+        response += jump*setup.table[np.maximum(ticks-int(knot), 0)]
+    if model == "nominal":
+        lower = response[:, setup.gamma == 1., :].squeeze(axis=1)-kernel._K_PAD
+    else:
+        # Positivity puts all sources at 95%. The curvature remainder
+        # covers rates between grid points (noise/kernel18.md, section 4).
+        lower = .95*(response.min(axis=1)-levels.max()*setup.temp_pad-kernel._K_PAD)
+    require(np.isfinite(lower).all(), "Invalid heater response")
+    lower = lower[:, [forms.SITES.index(site) for site in series.sites]]
+    bad = np.argwhere(np.asarray(series.rise_K[:len(ticks)])+error < lower)
+    if len(bad):
+        i, j = bad[0]
+        return (f"{series.sites[j]} at {ticks[i]} s conflicts with the heater program. "
+                f"The reading plus its allowance falls below {lower[i,j]:.9g} K.")
+    return None
 
 
 def _factors(twin, reset, robust, model, sites, first):
@@ -119,8 +163,9 @@ def _checks(args, base, series, gains, lags, slow, reset):
                        bound_nm=float(bound), source_s=origin[i], meets_tolerance=met)
 
 
-def decision(args, report, reset, robust, series, end, first, heater_hash):
+def decision(args, report, reset, robust, series, program, first, heater_hash):
     """Produce one current recommendation, including specific reasons to decline."""
+    end = int(program[-1, 0])
     reasons = forms.blockers(args, series, end)
     if series and not args.example and series.digest == hashlib.sha256(
             (forms.EXAMPLES/"readings.csv").read_bytes()).hexdigest():
@@ -140,6 +185,11 @@ def decision(args, report, reset, robust, series, end, first, heater_hash):
                 scope="Offline only. No instrument action or hardware safety certification.")
     if reasons:
         return info, []
+    conflict = _response_conflict(report.twin, robust, args.model, program, series, args.error_mK/1000.)
+    if conflict:
+        reasons.append(conflict)
+        if not args.example:
+            return info, []
     gains, lags, slow = _factors(report.twin, reset, robust, args.model, series.sites, first)
     history = list(_checks(args, info, series, gains, lags, slow, reset))
     current = history[-len(series.sites):]
@@ -161,6 +211,11 @@ def decision(args, report, reset, robust, series, end, first, heater_hash):
         outcome = "met" if best["meets_tolerance"] else "did not meet"
         info["recommendation"] = (f"The synthetic CSV {outcome} the requested bound. "
                                    "These values cannot authorize an instrument restart.")
+        if conflict:
+            info["recommendation"] = ("Withhold the reset. The synthetic readings conflict with this model. "
+                                      "The displayed calculation only illustrates the arithmetic.")
+            for row in history:
+                row["heater_conflict"] = True
     return info, history
 
 
@@ -188,14 +243,15 @@ def execute(args):
     if args.out:
         folder = core.safe_output(args.out)
         require(not folder.is_relative_to((TWIN/"replay").resolve()), "Choose a folder outside the archive")
-    end, first, heater_hash = _geometry(core, args.heater, args.check_only)
+    program, first, heater_hash = _geometry(core, args.heater, args.check_only)
     series = forms.read_series(args.temperatures, args.basis) if args.temperatures else None
-    info, history = decision(args, report, reset, robust, series, end, first, heater_hash)
+    info, history = decision(args, report, reset, robust, series, program, first, heater_hash)
     info["nominal_scan_report"] = not args.check_only
     info["sources"] = {
         "operator": core.stamp(HERE/"run_full.py"), "forms": core.stamp(HERE/"forms16.py"),
         "report": core.stamp(HERE/"report16.py"), "twin": core.stamp(TWIN/"run.py"),
         "physics": core.stamp(TWIN/"replay"/"software"/"physics.py"),
+        "kernel18": core.stamp(ROOT/"noise"/"kernel18.py"),
         "reset": core.stamp(CYCLES/"reset_bound.py"), "box": core.stamp(CYCLES/"robust_bound.py"),
     }
     if folder:

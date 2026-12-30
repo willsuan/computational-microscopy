@@ -1,10 +1,14 @@
-"""Synthetic parser and refusal tests only. No solver, job or hardware calls."""
+"""Parser checks and offline reset decision tests."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import io
+import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
 
 sys.dont_write_bytecode = True
@@ -96,6 +100,60 @@ class ParserTests(unittest.TestCase):
         for args in bad:
             with self.subTest(args=args), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 forms.options([*args, "--check-only"])
+
+
+class ResetTests(unittest.TestCase):
+    def test_probe_conflicts_and_examples(self):
+        header, row, *_ = (forms.HERE/"observed-example"/"corners_A.csv").read_text().splitlines()
+        probes = row.split(",")[2:]
+        cases = {site: [v if j != i else "0" for j, v in enumerate(probes)]
+                 for i, site in enumerate(forms.SITES)}
+        cases["all"] = ["0"]*4
+        cases["scaled"] = [str(float(v)/1000) for v in probes]
+        cases["valid"] = probes
+        inputs = {key: header+"\n256,0,"+",".join(values)+"\n" for key, values in cases.items()}
+        inputs["pair"] = "time_s,SW_K,NE_K\n256,0.5,0\n"
+        # With 1 mK added, 18.3 mK exceeds the unfiltered box minimum
+        # at 515 s but falls below the carried 3.3 s filter response.
+        inputs["low"] = "time_s,NE_K\n515,.0173\n516,.022\n"
+        inputs["edge"] = "time_s,NE_K\n515,.018\n"
+        inputs["late"] = "time_s,NE_K\n1000000000,0\n"
+        inputs["example"] = None
+
+        def run(case):
+            model, name = case
+            cmd = [sys.executable, "-IB", forms.HERE/"run_full.py", "--model", model, "--check-only", "--json"]
+            with tempfile.TemporaryDirectory() as folder:
+                if name == "example":
+                    cmd += ["--example"]
+                else:
+                    path = Path(folder)/"readings.csv"
+                    path.write_text(inputs[name])
+                    cmd += ["--heater", forms.EXAMPLES/"heater.csv", "--temperatures", path,
+                            "--confirm-calibration", "--error-mK", "1"]
+                    if name in ("valid", "edge", "low"):
+                        cmd += ["--tolerance-nm", "20"]
+                p = subprocess.run(cmd, capture_output=True, text=True)
+                return p.returncode, json.loads(p.stdout)
+
+        jobs = [(model, name) for model in forms.MODELS for name in inputs]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for (model, name), (code, result) in zip(jobs, pool.map(run, jobs)):
+                with self.subTest(model=model, case=name):
+                    if name == "example":
+                        self.assertEqual((code, result["status"]), (0, "EXAMPLE_ONLY"))
+                        self.assertEqual(result["first_observed_s"], 515 if model == "nominal" else 522)
+                        self.assertEqual(bool(result["reasons"]), model == "nominal")
+                        self.assertEqual([row.get("heater_conflict", False) for row in result["sensors"]],
+                                         [model == "nominal"]*len(result["sensors"]))
+                    elif name in ("valid", "late") or (name == "edge" and model == "box5"):
+                        self.assertEqual((code, result["status"]), (0, "MODEL_SUPPORTS_RESET"))
+                    else:
+                        self.assertEqual((code, result["status"]), (3, "WITHHOLD"))
+                        self.assertIsNone(result["minimum_bound_nm"])
+                        self.assertIn("below", result["reasons"][0])
+                        if name in forms.SITES:
+                            self.assertIn(name+" at 256 s", result["reasons"][0])
 
 
 if __name__ == "__main__":

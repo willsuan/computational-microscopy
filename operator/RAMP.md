@@ -32,7 +32,7 @@ If you also have the stage command, this header enables a check of each logged v
 time_s,stage_rise_K,SW_K,SE_K,NW_K,NE_K
 ~~~
 
-- Use a UTF-8 comma-separated file with one record per line. Time labels must be consecutive integers `1`, `2`, … up to `20`. Missing, repeated, fractional or reordered ticks are invalid. Supply finite decimal readings. No empty fields, extra columns or blank lines.
+- Use a UTF-8 comma-separated file with one record per line. Time labels must be consecutive integers `1`, `2`, … up to `20`. Missing, repeated, fractional or reordered ticks are invalid. Supply finite decimal readings. No empty fields, extra columns or blank lines. The browser tolerates spaces and trailing blank lines but rejects quoted numbers and values outside ±100 K, while `ramp.py` applies stricter spacing and blank-line rules and rejects underflow.
 - With the stage column, its value must equal 0.5 times the elapsed seconds in K. The file alone cannot establish continuity between ticks.
 - Without `--through-s` the reader checks the entire supplied file. With `--through-s 5`, for example, it reads the header and rows 1–5 only. Missing requested rows invalidate the check. Future CSV rows are neither read nor included in the prefix digest.
 - `--error-mK` is a simultaneous **absolute bound after cold-baseline subtraction**, in millikelvins. Include readout error, baseline uncertainty, rounding and any changing bias. If the raw measurement and its baseline can each err by 1 mK, allow 2 mK unless a tighter difference bound is justified. A standard deviation alone does not establish a hard bound. The saved study tested 1 and 3 mK.

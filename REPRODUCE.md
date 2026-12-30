@@ -38,7 +38,7 @@ The directories below `evidence/` preserve result tables, code excerpts, calibra
 
 For the two-corner example, compare `python3 -IB operator/snapshots.py --example` with `python3 -IB operator/full_history.py --example --error-mK 1`. The probes update internally at one hertz in both cases. Use the stored assessment table for performance comparisons. The specimen in the example is an illustration.
 
-The cold-ramp page reads only the CSV selected in your browser and performs its calculation locally. It uses the precomputed signed contrasts in [the frozen matrix](ramp/study/fixed.npz). To rebuild it, run `python3 -IB operator/export_ramp.py`. The browser implementation has been checked against all 19,968 recorded first alerts across the three methods. That comparison checks software agreement, not hardware sensitivity.
+The cold-ramp page reads only the CSV selected in your browser and performs its calculation locally. It uses the precomputed signed contrasts in [the frozen matrix](ramp/study/fixed.npz). To rebuild it, run `python3 -IB operator/export_ramp.py`. Run this command in a working copy because it overwrites `operator/ramp.html` and rounding in the last digit can change the checksum. The browser implementation has been checked against all 19,968 recorded first alerts across the three methods. That comparison checks software agreement, not hardware sensitivity.
 
 ## Rebuild the illustrated material
 

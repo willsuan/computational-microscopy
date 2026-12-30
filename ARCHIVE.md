@@ -8,4 +8,4 @@ The historical study digests refer to the original experiment directories. They 
 
 Earlier code and records in `evidence/` are historical excerpts. References to private runs, one-use guards and local clocks describe the original conditions. Use the portable replay commands instead of trying to launch those historical workers.
 
-The [data notices](THIRD-PARTY-NOTICES.md) explain the two external measurement sources. Neither establishes the simulated cooling result on a physical microscope. See [contributions](CREDITS.md) for the acknowledgment and pending author review.
+The [data notices](THIRD-PARTY-NOTICES.md) explain the two external measurement sources. Neither establishes the simulated cooling result on a physical microscope. See [contributions](CREDITS.md) for the author's acknowledgment.

@@ -1,7 +1,8 @@
 """Offline four-corner cooling check for one repeat in the 16C calibration box.
 
 Only recorded sensor history through the selected tick enters the observer.
-The portable cooling modules supply all model calculations. No hardware I/O.
+The portable 18N modules in noise/ supply all model calculations. Five of them
+must match their cooling/ copies. No hardware I/O.
 """
 from __future__ import annotations
 
@@ -162,17 +163,16 @@ def _setup():
     """Use the staged public model only. Import no study launcher or grader."""
     require(__debug__, "Keep Python assertions enabled")
     import numpy as np
-    directory = COOLING.resolve()
+    import observed18
+    directory = observed18.NOISE.resolve()
     for name in ("rescan15", "physics", "guard16", "robust_bound", "reset_bound"):
-        require((directory/(name+".py")).is_file(), f"Missing cooling/{name}.py")
-    sys.path.insert(0, str(directory))
-    try:
-        import rescan15, guard16, physics, robust_bound, reset_bound
-    finally:
-        sys.path.pop(0)
-    for module in (rescan15, guard16, physics, robust_bound, reset_bound):
-        require(Path(module.__file__).resolve().parent == directory,
-                f"Another module shadows cooling/{module.__name__}.py. Use a fresh process")
+        path = directory/(name+".py")
+        require(path.read_bytes() == (COOLING/path.name).read_bytes(),
+                f"Different cooling and noise copies of {path.name}")
+        require(name not in sys.modules or Path(sys.modules[name].__file__).resolve() == path,
+                f"Another module shadows noise/{path.name}. Use a fresh process")
+    controller, setup, _ = observed18._setup()
+    import rescan15, guard16, physics
     require(tuple(physics.CORNERS) == SITES and tuple(physics.CORNERS.values()) == (0,8,27,35)
             and tuple(physics.LAG) == (1.2,1.9,2.6,3.3), "Incompatible nominal sensors")
     require((guard16.R_MIN, guard16.R_MAX, guard16.RHO) == (.95, 1.05, .05)
@@ -180,33 +180,28 @@ def _setup():
             and rescan15.END == MAX_WAIT, "Unsupported calibration box or first exposure")
     raster = (96.+1.25*np.arange(128)[:,None]+1.05*(np.arange(128)+.5)/128.).ravel()
     require(np.array_equal(raster, rescan15.TIMES), "The reference raster clock has changed")
-    m = rescan15.setup()
-    g = guard16.prepare(m, first_time_s=FIRST_S, max_wait=MAX_WAIT)
-    return rescan15, guard16, m, g
+    return rescan15, controller, setup
 
 
 def _curves(prefix):
     """Selected physical branch from 16C. All observations stop at wait W."""
     import numpy as np
-    a, modal, m, g = _setup()
+    a, controller, setup = _setup()
     p, y, b, err = prefix.knots, prefix.readings, prefix.baseline, prefix.error_K
     n = len(y)
     require(y.shape == (prefix.through_s+1, 4) and 1 <= n <= MAX_WAIT+1,
             "Invalid prepared prefix length")
     with np.errstate(over="raise", invalid="raise", divide="raise"):
-        detail = modal.predict(g, p, y, b, error_K=err, details=True)
-        carry = g.carry[:n]
-        # Match 16C guarded(): use the same allowance for four, HF and the
-        # modal observer. The command bound receives no thermometer samples.
-        four = carry*np.minimum.accumulate(np.min((y-b+err)*m["box"], axis=1)/carry)
+        # 18N computes the original 16C curves and a shared, sticky veto.
+        # Keep the 16C decision and heater-only comparison.
+        curves, conflict = controller.bounds(setup, p, y, b, err)
+        m = setup.model
         command = a.command(dict(m, env=m["env"][:n]), p)
-        hf = np.minimum(four, command)
-        observer = np.minimum(detail["guard"], hf)
-    require(all(curve.shape == (n,) for curve in (four, command, hf, observer)),
-            "Bound length differs from the released prefix")
-    conflict = np.asarray(detail["conflict"], dtype=bool)
-    require(conflict.shape == (n,), "Invalid conflict mask")
-    return {"observer16_nm": observer, "HF_nm": hf, "four_nm": four, "command_nm": command}, conflict
+    require(conflict.shape == (n,) and conflict.dtype.kind == "b", "Invalid conflict mask")
+    require(all(curve.shape == (n,) and np.isfinite(curve[~conflict]).all()
+                for curve in curves.values()) and command.shape == (n,), "Invalid 18N output")
+    return {"observer16_nm": curves["observer16"], "HF_nm": curves["HF"],
+            "four_nm": curves["four"], "command_nm": command}, conflict
 
 
 def _approval(error_mK, confirm_calibration, confirm_frame, confirm_history):
@@ -244,7 +239,10 @@ def assess(heater, temperatures, *, error_mK=None, basis="rise", through_s=None,
         archived = _temperature_prefix(EXAMPLE/"corners_A.csv", 256, sample.through_s)
         if sample.prefix_sha256 == hashlib.sha256(archived).hexdigest():
             return withheld("The example file is simulated. Run it with --example"), []
-    curves, conflict = _curves(sample)
+    try:
+        curves, conflict = _curves(sample)
+    except Exception as exc:
+        return withheld(f"18N conflict check failed. Do not restart. {exc}"), []
     history = []
     first = dict.fromkeys(curves)
     first_conflict = None

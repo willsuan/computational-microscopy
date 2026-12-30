@@ -1,4 +1,5 @@
 # 2.10 · When heat bends the AFM image
+> The unmodified December 16 replay archive retains historical wording about “private” use and checks “before any public release.” [CREDITS.md](../../CREDITS.md) covers this release and its reuse terms. The owner has not yet licensed the project’s own code.
 
 **The peak displacement was 95.459 nm in both simulated scans. Extending the hold from 64 to 112 seconds increased image height RMS error from 2.832 to 3.515 nm.** An AFM operator choosing between heating schedules can inspect where the tip will land during each line, including the parts of the image that a single peak value misses.
 

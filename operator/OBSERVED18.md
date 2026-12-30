@@ -2,7 +2,7 @@
 
 This offline command asks **when a new 256-second repeat could meet the 1 nm XYZ carryover target**. It compares the full 18N rule with the strongest combination that omits its shared-source lag contrasts. It also displays the historical 16C observer, four probes and the individual forward controls. Use the same calibration, measured prefix and error allowance for all eight curves.
 
-This is a conditional calculation for a single matched repeat. The command never operates an instrument. A model-supported tick cannot establish instrument safety, physical accuracy or greater measured throughput. Keep [the original 16C route](OBSERVED.md) available as an independent entry point.
+This is a conditional calculation for a single matched repeat. The command never operates an instrument. A model-supported tick cannot establish instrument safety, physical accuracy or greater measured throughput. [The 16C route](OBSERVED.md) keeps its own decision rule but runs the same 18N controller and conflict check. Agreement between the two is not independent confirmation.
 
 ## Start with a saved prefix
 
