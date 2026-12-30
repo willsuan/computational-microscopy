@@ -181,6 +181,19 @@ class ContrastTests(unittest.TestCase):
             {k: s for k, s in shares.items() if s}, {"T1": "2.81%", "T3": "36.58%", "G1": "12.70%", "H1": "14.08%"}
         )
 
+    def test_front_page_numbers_come_from_tables(self):
+        claims, chart = a.front(self.rows)
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        a.check_front(claims, text)
+        self.assertEqual([round(v[1] / v[0], 3) for _, _, v, _ in chart], [0.958, 0.004, 0.77, 0.732])
+        for old, new in [("290.9", "290.8"), ("523 to 2", "523 to 3"), ("50 of 80", "51 of 80"),
+                         ("only two", "only three"), ("seven studies", "eight studies")]:
+            self.assertIn(old, text)
+            with self.subTest(old=old), self.assertRaisesRegex(ValueError, "README.md"):
+                a.check_front(claims, text.replace(old, new, 1))
+        with self.assertRaisesRegex(ValueError, "unchecked"):
+            a.check_front(claims, "Saved 12% more. " + text)
+
     def test_figure_has_one_marker_per_result(self):
         root = ET.parse(HERE / "figure.svg").getroot()
         self.assertEqual(root.get("width"), "700")
@@ -230,7 +243,8 @@ class ContrastTests(unittest.TestCase):
             local = Path(folder) / "across-studies"
             shutil.copytree(HERE, local)
             (Path(folder) / "studies").symlink_to(ROOT / "studies", target_is_directory=True)
-            for name in ("contrasts.csv", "selection.csv", "figure.svg", "ANALYSIS.md"):
+            shutil.copyfile(ROOT / "README.md", Path(folder) / "README.md")
+            for name in ("thesis.svg", "contrasts.csv", "selection.csv", "figure.svg", "ANALYSIS.md"):
                 path = local / name
                 original = path.read_bytes()
                 path.write_bytes(original + b"99\n")

@@ -1,40 +1,47 @@
 # Computational microscopy
 
-When can a microscope repeat a scan, stop collecting images or skip a write? This project brings together seven studies. Each compares a decision with a simpler rule under the same measurement constraints. The comparisons below use simulations unless stated otherwise. The row-gap study masks public measured images. None of these results validates an instrument or a hardware saving.
+**Better software can get more from the readings a microscope already takes.** Each gain has limits, so it needs a new check when the instrument, the sample or the goal changes.
 
-The [cross-study analysis](across-studies/ANALYSIS.md) asks when a more complicated method earns its place. It compares each gain with a stronger simple rule, checks what changed across conditions and reports costs on other measures.
+We compare that idea with the results of seven studies. Within each study, the methods we compare receive the same readings, though a simpler method may ignore some of them. The row-gap study hides rows of public measured images, and the other main results come from simulations. We have not tested any result on a working microscope.
 
-## Can we trust the instrument?
+![What was left of the wait, errors or processing time after switching to the better method, for four studies](across-studies/thesis.svg)
 
-| Question | Main comparison | Main limit | Evidence |
-|---|---|---|---|
-| [**AFM thermal drift**](studies/afm-thermal-drift/) · When can a heated scan restart? | With exact readings, the four-probe rule matched the full-state restart time in 4,096 cases. It cut mean wait by 12.849 s (95% interval 12.747–12.953) versus the earlier four-probe bound. | A varying 1 mK error erased the gain in a separate test. The model limits relative tip motion to 1 nm. | [README](studies/afm-thermal-drift/README.md) · [Analysis](studies/afm-thermal-drift/ANALYSIS.md) · [Paper](studies/afm-thermal-drift/article/Thermal-Drift-paper.pdf) |
-| [**Microscope geometry**](studies/electron-microscope-calibration/) · Where does the electron beam bend? | On 63 instruments, adding spot width and recalibrating cut mean absolute axial error from 582 to 448 µm at equal image cost (95% interval for the reduction 79–196 µm). | Without the extra current term, error averaged 452 µm. The term’s gain remains uncertain (95% interval −15 to +21 µm). Independent optics remain untested. | [README](studies/electron-microscope-calibration/README.md) · [Analysis](studies/electron-microscope-calibration/ANALYSIS.md) · [Paper](studies/electron-microscope-calibration/docs/Geometry-paper.pdf) |
-| **Tip wear** · Can a scan warn of a blunting tip? | At 5 nm per pixel, a frequency classifier caught 130/144 gradual events versus 99 for a simple contrast ratio. | On changing textures it caught 60/72 versus 71 for the ratio. A simple rule also caught more fractures. The classifier failed at the finer pixel size, where a simple ratio did better. | [Evidence pack](studies/tip-wear/README.md) |
+## What better software gained
 
-**What to check next.** Record temperature and tip position together on an independent holder. On a separate panel of 512 histories at 1 mK, the simple rule using heating and cooling saved 4.141 s over cooling alone (95% interval 3.963–4.311). Joint optimization added just 0.004 s (0–0.010). Keep the simple rule as the benchmark.
+| Study | What the same readings gave | Where the gain stops |
+|---|---|---|
+| [**AFM thermal drift**](studies/afm-thermal-drift/) · When can a heated scan restart? | With exact readings, a new rule for the same four thermometers cut the mean wait from 303.8 to 290.9 s. Neither rule started early in 4,096 cases. | With 1 mK of sensor error on 512 new cases, the gain fell to zero. A later rule built for sensor error still shortened the wait. |
+| [**Electron holography**](studies/adaptive-electron-holography/) · How should repeated images be combined? | Combining the waves before measuring phase cut wrong reports from 523 to 2 of 8,002. A report is wrong when its phase misses the study's tolerance. | A single simulated condition supplied 429 of the 521 avoided errors. Alignment and weighting changed too. |
+| [**Microscope geometry**](studies/electron-microscope-calibration/) · Where does the electron beam bend? | Using the width of each spot as well as its position cut the mean position error from 582 to 448 µm on 63 instruments. Each method had its own calibration. | Error rose on 19 instruments. The reported range held the true position on 54 of 63. |
+| [**Sparse STEM**](studies/sparse-stem-defect-detection/) · Do gaps need filling before we look for defects? | Reading the measured pixels directly cut processing from 71.5 to 52.3 ms per field, with no clear change in detection. | On a different simulated camera with noise, it flagged 50 of 80 intact fields. Filling the gaps first flagged even more. |
+| [**TwinLitho**](studies/twinlitho/) · Can any allowed exposure plan make this pattern? | The calibration patch that every method shares let a screen stop 603 of 3,000 writes and keep all 462 that would have succeeded. | A simpler screen did just as well. A forecast of the proposed plan avoided more waste but lost a write that would have succeeded. The separate run that set the cutoffs cost more than the screen saved on this batch. |
 
-## How much data do we need?
+Geometry and holography support the idea best. The thermal gain in the table needs exact readings. Sparse STEM saves computing time and shows no clear gain in detection. TwinLitho supports the idea weakly.
 
-| Question | Main comparison | Main limit | Evidence |
-|---|---|---|---|
-| [**Electron holography**](studies/adaptive-electron-holography/) · When should acquisition stop? | Across 19,200 attempts, the boosted forecast used 2.14% fewer frames than simple power projection (95% interval 1.51–2.75%) and 13.46% fewer than quadratic forecasting (13.08–13.85%). | Without the startup condition, power projection used fewer frames. In a separate test at the simulator default, fixed pooling reported every field within tolerance and the forecast declined them all. The forecast declined 58.3% of attempts. Late brightening can reverse the advantage. | [README](studies/adaptive-electron-holography/README.md) · [Analysis](studies/adaptive-electron-holography/ANALYSIS.md) · [Paper](studies/adaptive-electron-holography/docs/Holography-paper.pdf) |
-| [**Sparse STEM**](studies/sparse-stem-defect-detection/) · Should a detector fill gaps first? | With 20% of pixels, direct detection took 52.34 versus 71.48 ms per field for local filling. The pooled detection F1 difference was +0.34 percentage points (95% interval −0.04 to +0.73). | Fourier filling located its own matches more precisely (0.526 vs 0.581 pixels). Noise pushed direct precision below target. Timings cover CPU work only. | [README](studies/sparse-stem-defect-detection/README.md) · [Analysis](studies/sparse-stem-defect-detection/ANALYSIS.md) · [Paper](studies/sparse-stem-defect-detection/docs/Sparse-STEM-paper.pdf) |
-| **Row gaps** · Does filling missing rows preserve texture? | On measured scanning ion conductance images with ten-row gaps, boosting beat shape-preserving cubic interpolation on masked PSNR in 112/112 frames. | Spectrum error rose in 108 frames. Four dates supplied correlated images. | [Evidence pack](studies/row-gaps/README.md) |
+## What the limits look like
 
-## Can this pattern be made?
+| Study | What happened |
+|---|---|
+| [**Tip wear**](studies/tip-wear/) · Can a scan warn of a blunting tip? | A classifier caught 130 of 144 cases of gradual wear at 5 nm per pixel, against 99 for a simple ratio. At 1 nm per pixel it caught 1. The planned version failed, and we picked out this version after seeing the results. |
+| [**Row gaps**](studies/row-gaps/) · Does filling missing rows preserve texture? | Boosted trees improved the pixel score on all 112 frames and made the texture spectrum worse on 108. The better score hid a loss of texture. |
 
-| Question | Main comparison | Main limit | Evidence |
-|---|---|---|---|
-| **TwinLitho** · Could any permitted dose plan work? | The screen deferred 603 of 3,000 requests. A retrospective check ruled out every legal plan for 600 and left 3 unresolved. The target-only rule tied. | A calibrated forecast of the current plan saved 51.97% of wasted charge versus 15.28% for the screen before setup, but lost 1 realized success. | [Evidence pack](studies/twinlitho/README.md) |
+## Where the gains came from
 
-[What did not work](studies/what-did-not-work.md) covers the interrupted cascade test, atomic fabrication and SEM autofocus.
+Three studies use something that the simpler method leaves out. The thermal rule uses how the temperatures changed over time to bound the heat left in the holder. The holography method lines up the waves and gives clearer fringes more weight before measuring phase, and the study cannot say which step helped. The geometry fit reads the width of the beam spot. Sparse STEM works the other way, because it drops a step that did not clearly help.
+
+More complicated methods often showed no clear gain. The [cross-study analysis](across-studies/ANALYSIS.md) compares 32 more complicated methods with simpler rules. Ten showed a clear gain on the main measure, and only two of those held up with saved intervals in the other tests. Both come from other thermal drift tests, not from the tables above. Neither could lose on its main measure, so only the size of the gain tells us something.
+
+## How far to trust this
+
+We wrote the thesis after seeing the results, and the studies were not designed together to test it. The gains differ in kind, so they cannot be added or ranked. No study showed that a microscope could use a lower dose. A fair next test would fix one method in advance and run it on a real instrument.
+
+[Results by study](RESULTS.md) gives the main numbers, intervals and papers. [What did not work](studies/what-did-not-work.md) covers three projects that we set aside.
 
 ## Verify the records
 
-From the repository root, run `python3 check.py` with Python 3.10 or later. It uses only the standard library. It checks the four study manifests and the [pack hashes](SOURCES.csv), recalculates the three packs and compares [studies.json](studies.json) with the overview and pack READMEs. It also checks the cross-study tables and figure against the saved study tables. Run `python3 across-studies/analyze.py` to rebuild them. It computes exact binomial limits and reads archived bootstrap endpoints.
+From the repository root, run `python3 check.py` with Python 3.10 or later. It uses only the standard library. It checks the four study manifests and the [pack hashes](SOURCES.csv), recalculates the three packs and compares [studies.json](studies.json) with the [results page](RESULTS.md) and pack READMEs. It also checks this page, the cross-study tables and both figures against the saved study tables. Run `python3 across-studies/analyze.py` to rebuild them. It computes exact binomial limits and reads archived bootstrap endpoints.
 
-The registry gives each calculation. Release sources start in the listed study folder. Original pack and parked study paths start at the archived workspace root.
+[studies.json](studies.json) lists the source and calculation for each number. The three packs are tip wear, row gaps and TwinLitho, which keep only small result tables here. Source paths for the other four studies start in the study folder. The original paths in SOURCES.csv and the paths for the projects we set aside refer to an archive that is not in this repository.
 
 For the four offline study checks, use Python 3.12 with NumPy and SciPy.
 
@@ -48,4 +55,4 @@ Run the checker tests with `python3 -m unittest discover -s tests -v`.
 
 ## Credits and reuse
 
-[CREDITS.md](CREDITS.md) records contributions and data sources. No license has been granted yet for this project’s own code. Third-party parts keep their own terms.
+The studies answer challenges from [Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/). William Suan directed the project, set the research questions and developed the theoretical results. Claude Code and OpenAI Codex agents wrote nearly all project-specific code. [CREDITS.md](CREDITS.md) gives the full record and the data sources. No license has been granted yet for this project’s own code. Third-party parts keep their own terms.

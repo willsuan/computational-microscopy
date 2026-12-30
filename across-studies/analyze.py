@@ -383,6 +383,10 @@ def led(main, panels):
             and all(p["outcome"] in ("gain", "better*", "same result") for p in panels))
 
 
+GEOMETRY = "electron-microscope-calibration/study/evidence/recovery/assessment/summary.csv"
+STEM = "sparse-stem-defect-detection/study/science/data"
+
+
 def facts(rows):
     """Short, order-independent claims in the free text."""
     main = {r["contrast"]: r for r in rows if r["role"] == MAIN}
@@ -439,6 +443,12 @@ def facts(rows):
         raise ValueError("Transfer precision differs")
     plan = get("L1","all",rival="cal_iou")
     error, loss = contact["panel"].removesuffix(" loss").split(", ")
+    peak = get("H1", "step", "misses avoided")
+    learned = get("H7", "step", "misses avoided")
+    sure(learned["c_value"] == 0 and peak["rival_value"] > 0, "the projection missed late reports and the quadratic forecast did not")
+    late = {m: int(one(read("adaptive-electron-holography/study/science/data/matched/summary.csv"), scope="step", arm=m)["missed_opportunities"])
+            for m in ("generous", "compact")}
+    sure(late["generous"] == 0 and late["compact"] > 0, "the wider projection kept late reports and the boosted forecast did not")
     return [
         f"{word(len({r['study'] for r in main.values()})).capitalize()} studies compare {len(main)} more complicated methods",
         f"{word(sum(r['outcome']=='gain' for r in main.values())).capitalize()} methods showed a clear gain",
@@ -484,6 +494,104 @@ def facts(rows):
         f"average position error was {closer}, but it matched fewer defects",
         f"missed {get('H8','eight','misses avoided')['c_value']} reports",
     ]
+
+
+def front(rows):
+    """Claims and chart values for the project's front page, in reading order."""
+    main = {r["contrast"]: r for r in rows if r["role"] == MAIN}
+    word = "zero one two three four five six seven eight nine ten".split()
+
+    def get(code, panel, measure=None, rival=None):
+        return one(rows, contrast=code, panel=panel, measure=measure or main[code]["measure"],
+                   rival=rival or main[code]["rival"])
+
+    thermal = "afm-thermal-drift/cooling/study/"
+    old, new = (one(read(thermal+"test-outcomes.csv"), method=m) for m in ("HF", "observer"))
+    pair = [one(read(thermal+"shift-outcomes.csv"), method="noise_"+m) for m in ("HF", "observer")]
+    sure(old["fail"] == new["fail"] == "0", "no early starts")
+    sure(pair[0]["mean_wait_s"] == pair[1]["mean_wait_s"], "sensor error erased the thermal gain")
+    wait = [float(x["mean_wait_s"]) for x in (old, new)]
+    wave, start = main["H2"], get("H2", "startup")
+    shared = get("H2", "eight", "issue_delta")["c_value"]
+    height = [1000*float(one(read(GEOMETRY), arm=a)["height_mae_mm"]) for a in ("distance", "full")]
+    fit, inside = main["G1"], get("G1", "assessment", "positions covered")
+    time = [float(one(read(STEM+"/cnn/emseek.csv"), percent="20.0", stress="pooled", model=m)["warm_median_ms"])
+            for m in ("local_marked", "direct")]
+    sure(main["S1"]["outcome"] == "no clear difference", "no clear change in detection")
+    camera = one(read(STEM+"/transfer/summary.csv"), percent="20.0", method="cnn_direct", rule="original", condition="noisy")
+    screen, simple = (one(read("twinlitho/data/summary.csv"), method=m) for m in ("joint", "hit_only"))
+    sure(all(screen[k] == simple[k] for k in ("declines", "realized_retained", "expected_retention"))
+         and float(screen["setup_minus_saved"]) > 0 and screen["realized_retained"] == screen["realized_denominator"],
+         "the simpler lithography rule tied and calibration cost more than it saved")
+    filled = one(read(STEM+"/transfer/summary.csv"), percent="20.0", method="cnn_completed", rule="original", condition="noisy")
+    sure(filled["blank"] == camera["blank"] and int(filled["incidents"]) > int(camera["incidents"]), "filling gaps flagged more intact fields")
+    plan = one(read("twinlitho/data/summary.csv"), method="cal_iou")
+    sure(float(plan["avoided_failed_charge"]) > float(screen["avoided_failed_charge"])
+         and int(plan["realized_retained"]) == int(plan["realized_denominator"]) - 1, "the plan forecast avoided more waste and lost one write")
+    sure(all(r["study"] == "afm-thermal-drift" for k, r in main.items()
+             if held(r, summarize(rows, k)[3])), "both lasting gains are thermal")
+    wear, fine = get("P1", "5 nm pooled", "gradual valid"), get("P1", "1 nm pooled", "gradual valid", "new_freq48_level")
+    gaps = main["R1"]
+    gains = sum(r["outcome"] == "gain" for r in main.values())
+    lasting = sum(held(r, summarize(rows, k)[3]) for k, r in main.items())
+    claims = [
+        f"the results of {word[len({r['study'] for r in main.values()})]} studies",
+        f"cut the mean wait from {wait[0]:.1f} to {wait[1]:.1f} s. Neither rule started early in {int(new['n']):,} cases",
+        f"With 1 mK of sensor error on {pair[0]['n']} new cases, the gain fell to zero",
+        f"cut wrong reports from {wave['rival_value']} to {wave['c_value']} of {shared:,}",
+        f"supplied {start['wins']} of the {wave['wins']} avoided errors",
+        f"cut the mean position error from {height[0]:.0f} to {height[1]:.0f} µm on {fit['n']} instruments",
+        f"Error rose on {fit['losses']} instruments. The reported range held the true position on {inside['c_value']} of {fit['n']}",
+        f"cut processing from {time[0]:.1f} to {time[1]:.1f} ms per field",
+        f"flagged {camera['incidents']} of {camera['blank']} intact fields",
+        f"let a screen stop {screen['declines']} of {int(screen['attempts']):,} writes and keep all {screen['realized_retained']}",
+        f"caught {wear['c_value']} of {wear['n']} cases of gradual wear at 5 nm per pixel, against {wear['rival_value']} for a simple ratio. At 1 nm per pixel it caught {fine['c_value']}",
+        f"improved the pixel score on all {gaps['wins']} frames and made the texture spectrum worse on {get('R1','block10','spectrum_error')['losses']}",
+        f"compares {len(main)} more complicated methods with simpler rules. {word[gains].capitalize()} showed a clear gain on the main measure, and only {word[lasting]} of those held up",
+        "for the same four thermometers", "Three studies use something", "covers three projects",
+        "for four studies", "fix one method",
+    ]
+    chart = [("AFM thermal drift", "Mean wait, exact readings", wait, "{:.1f} s"),
+             ("Electron holography", "Wrong reports", [wave["rival_value"], wave["c_value"]], "{:.0f}"),
+             ("Microscope geometry", "Mean position error", height, "{:.0f} µm"),
+             ("Sparse STEM", "Processing time per field", time, "{:.1f} ms")]
+    return claims, chart
+
+
+def check_front(claims, text):
+    """Tie every number on the front page above the checking instructions to saved tables."""
+    text = re.sub(r"\]\([^)]*\)", "]", text.split("## Verify the records")[0])
+    text = " ".join(text.split())
+    for claim in claims:
+        if text.count(claim) != 1:
+            raise ValueError(f"README.md: missing or repeated {claim!r}")
+        text = text.replace(claim, " ")
+    if match := NUMBER.search(text):
+        raise ValueError(f"README.md: unchecked number near {text[max(0,match.start()-24):match.end()+24]!r}")
+
+
+def thesis(chart):
+    """What remains of each cost when the comparison method is set to 100%."""
+    ink, soft, blue, x0, width = "#0b0b0b", "#52514e", "#2a78d6", 210, 300
+    bottom = 84 + 52*len(chart)
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="700" height="{bottom+34}" viewBox="0 0 700 {bottom+34}" role="img" aria-labelledby="title desc">',
+           '<title id="title">Same readings, better software</title>',
+           '<desc id="desc">' + " ".join(f"{n}, {m.lower()}, {f.format(v[0])} before and {f.format(v[1])} after." for n,m,v,f in chart) + '</desc>',
+           f'<rect width="700" height="{bottom+34}" fill="#fcfcfb"/><g font-family="Arial, Helvetica, sans-serif" fill="{ink}">',
+           '<text x="16" y="28" font-size="18" font-weight="700">Same readings, better software</text>',
+           f'<text x="16" y="50" font-size="13" fill="{soft}">Share left, with the comparison method at 100%. Rows measure different things, so do not rank them.</text>']
+    for pct in (0, 50, 100):
+        x = x0 + width*pct/100
+        svg.append(f'<path d="M{x:g} 68V{bottom}" stroke="{"#8a8984" if pct==100 else "#e4e3df"}"/>'
+                   f'<text x="{x:g}" y="{bottom+18}" font-size="12" text-anchor="middle" fill="{soft}">{pct}%</text>')
+    for i, (name, measure, (before, after), form) in enumerate(chart):
+        y, w = 76 + 52*i, max(2, width*after/before)
+        r = min(4, w/2)
+        svg.append(f'<text x="16" y="{y+14}" font-size="14" font-weight="700">{escape(name)}</text>'
+                   f'<text x="16" y="{y+31}" font-size="12" fill="{soft}">{escape(measure)}</text>'
+                   f'<path d="M{x0} {y+8}h{w-r:.1f}q{r:g} 0 {r:g} {r:g}v{18-2*r:g}q0 {r:g} -{r:g} {r:g}h-{w-r:.1f}z" fill="{blue}"/>'
+                   f'<text x="{x0+width+14}" y="{y+22}" font-size="13">{escape(form.format(before))} → {escape(form.format(after))}</text>')
+    return "\n".join(svg+["</g></svg>", ""])
 
 
 DEFINITIONS = ("saved 95% interval lies above zero", "below zero", "contains zero")
@@ -540,7 +648,9 @@ def main():
     if not args.check:
         text = generate(text, tables(rows))
     check_text(rows, text)
-    for name, content in [("contrasts.csv", csv_text(rows)), ("selection.csv", csv_text(log)),
+    claims, chart = front(rows)
+    check_front(claims, (HERE.parent / "README.md").read_text(encoding="utf-8"))
+    for name, content in [("thesis.svg", thesis(chart)), ("contrasts.csv", csv_text(rows)), ("selection.csv", csv_text(log)),
                           ("figure.svg", figure(rows)), ("ANALYSIS.md", text)]:
         path = HERE / name
         if args.check:

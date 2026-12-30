@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="326" viewBox="0 0 700 326" role="img" aria-labelledby="title desc">
+<title id="title">Same readings, better software</title>
+<desc id="desc">AFM thermal drift, mean wait, exact readings, 303.8 s before and 290.9 s after. Electron holography, wrong reports, 523 before and 2 after. Microscope geometry, mean position error, 582 µm before and 448 µm after. Sparse STEM, processing time per field, 71.5 ms before and 52.3 ms after.</desc>
+<rect width="700" height="326" fill="#fcfcfb"/><g font-family="Arial, Helvetica, sans-serif" fill="#0b0b0b">
+<text x="16" y="28" font-size="18" font-weight="700">Same readings, better software</text>
+<text x="16" y="50" font-size="13" fill="#52514e">Share left, with the comparison method at 100%. Rows measure different things, so do not rank them.</text>
+<path d="M210 68V292" stroke="#e4e3df"/><text x="210" y="310" font-size="12" text-anchor="middle" fill="#52514e">0%</text>
+<path d="M360 68V292" stroke="#e4e3df"/><text x="360" y="310" font-size="12" text-anchor="middle" fill="#52514e">50%</text>
+<path d="M510 68V292" stroke="#8a8984"/><text x="510" y="310" font-size="12" text-anchor="middle" fill="#52514e">100%</text>
+<text x="16" y="90" font-size="14" font-weight="700">AFM thermal drift</text><text x="16" y="107" font-size="12" fill="#52514e">Mean wait, exact readings</text><path d="M210 84h283.3q4 0 4 4v10q0 4 -4 4h-283.3z" fill="#2a78d6"/><text x="524" y="98" font-size="13">303.8 s → 290.9 s</text>
+<text x="16" y="142" font-size="14" font-weight="700">Electron holography</text><text x="16" y="159" font-size="12" fill="#52514e">Wrong reports</text><path d="M210 136h1.0q1 0 1 1v16q0 1 -1 1h-1.0z" fill="#2a78d6"/><text x="524" y="150" font-size="13">523 → 2</text>
+<text x="16" y="194" font-size="14" font-weight="700">Microscope geometry</text><text x="16" y="211" font-size="12" fill="#52514e">Mean position error</text><path d="M210 188h226.9q4 0 4 4v10q0 4 -4 4h-226.9z" fill="#2a78d6"/><text x="524" y="202" font-size="13">582 µm → 448 µm</text>
+<text x="16" y="246" font-size="14" font-weight="700">Sparse STEM</text><text x="16" y="263" font-size="12" fill="#52514e">Processing time per field</text><path d="M210 240h215.7q4 0 4 4v10q0 4 -4 4h-215.7z" fill="#2a78d6"/><text x="524" y="254" font-size="13">71.5 ms → 52.3 ms</text>
+</g></svg>

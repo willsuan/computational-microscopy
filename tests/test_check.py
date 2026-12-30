@@ -16,7 +16,7 @@ class CheckTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory(dir=ROOT, prefix=".check-")
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for filename in ("README.md", "check.py", "SOURCES.csv", "studies.json"):
+        for filename in ("RESULTS.md", "check.py", "SOURCES.csv", "studies.json"):
             shutil.copyfile(ROOT / filename, self.root / filename)
         # The miniature releases have no source tables. Check invocation here.
         analysis = self.root / "across-studies"
@@ -85,8 +85,8 @@ class CheckTests(unittest.TestCase):
         self.assertIn("model_gradual says 131, computed 130", self.run_check())
 
     def test_changed_overview(self):
-        self.replace("README.md", "130/144", "131/144")
-        self.assertIn("README.md: model_gradual printed 131", self.run_check())
+        self.replace("RESULTS.md", "130/144", "131/144")
+        self.assertIn("RESULTS.md: model_gradual printed 131", self.run_check())
 
     def test_changed_detail_even_when_correct_count_is_elsewhere(self):
         self.replace("studies/row-gaps/README.md", "112/112", "108/112")
@@ -113,7 +113,7 @@ class CheckTests(unittest.TestCase):
         self.assertIn("SHA256SUMS: duplicate file", self.run_check())
 
     def test_changed_release_number(self):
-        self.replace("README.md", "12.849 s", "12.848 s")
+        self.replace("RESULTS.md", "12.849 s", "12.848 s")
         self.assertIn("saved printed 12.848, expected 12.849", self.run_check())
 
     def test_changed_release_registry(self):

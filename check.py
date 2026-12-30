@@ -286,14 +286,14 @@ def check_study(study, overview, files, python):
         link = f"{study['path']}/ANALYSIS.md"
         if "followup_order" in study:
             followup = [line for line in overview if line.startswith("**What to check next.")]
-            check_numbers("README.md follow-up", " ".join(followup), study["followup_order"], values)
+            check_numbers("RESULTS.md follow-up", " ".join(followup), study["followup_order"], values)
             used.update(study["followup_order"])
     matches = [line for line in overview if line.startswith("|") and f"]({link})" in line]
-    require(len(matches) == 1, f"README.md: expected one row linking to {link}")
-    check_numbers("README.md", matches[0].rsplit("|", 2)[0], study["overview_order"], values)
-    require(used == values.keys(), f"unaccounted README metrics: {used ^ values.keys()}")
+    require(len(matches) == 1, f"RESULTS.md: expected one row linking to {link}")
+    check_numbers("RESULTS.md", matches[0].rsplit("|", 2)[0], study["overview_order"], values)
+    require(used == values.keys(), f"unaccounted metrics: {used ^ values.keys()}")
     if name in PACKS:
-        print(f"PASS {name}: tables, registry and both READMEs", flush=True)
+        print(f"PASS {name}: tables, registry, results page and README", flush=True)
     else:
         check_release(name, ROOT / study["path"], python)
 
@@ -361,7 +361,7 @@ def main(argv=None):
                     **dict.fromkeys(PARKED, "parked")}
         require(len(records) == len(expected) and {k: v["status"] for k, v in studies.items()} == expected,
                 "missing, duplicate or misclassified studies")
-        overview = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        overview = (ROOT / "RESULTS.md").read_text(encoding="utf-8").splitlines()
         files = verify_sources()
         print(f"PASS SOURCES.csv: {len(files)} SHA-256 hashes", flush=True)
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:

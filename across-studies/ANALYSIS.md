@@ -1,5 +1,7 @@
 # When does a more complicated method help?
 
+The [project](../README.md) argues that better software can get more from the same readings. This analysis asks whether that software needs to be complicated.
+
 Seven studies compare 32 more complicated methods with a simpler rule on the same cases. Ten methods showed a clear gain on their main measure. Only two of those gains held up with saved intervals in the other tests. Both come from simulated atomic force microscopy. Both restart or raise an alarm at least as early as the simple rule. The main measure rewards speed, so they could not lose on it, and only the size of the gain tells us something.
 
 **These counts are not a success rate.** The comparisons share data, and we chose and grouped them after seeing the results.
@@ -45,6 +47,8 @@ At first, physics looks better than learning. 7 of 13 physics-based methods led 
 The difference disappears when we set aside methods that could not lose. Six of the seven could not lose in these tests, because they act at least as early as the simple rule. Most of those come from the same simulated study. Among methods that could lose, 1 of 6 physics-based, 2 of 13 learned and 2 of 6 mixed methods led. These studies do not show that physics beats learning.
 
 A method that cannot lose on the main measure can still gain too little to matter or do worse on another measure. The joint heating fit could not lose and saved 0.0039 s. Power projection could not use more frames than waiting, but it missed 230 reports. We saw this pattern after the results, so it needs a fresh test.
+
+We also tried a tidier explanation, that methods which bound the worst case are safe and forecasts are not. It holds for restarting an AFM scan within the stated sensor and holder limits. It is too simple for holography. When the signal brightened late, a projection that assumed a fixed peak missed reports that a learned quadratic forecast kept. A projection that allowed for more brightening kept them all, and a learned boosted forecast missed some. A bound is only as safe as its assumptions.
 
 ## Before adopting a method
 
